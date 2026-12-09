@@ -47,7 +47,6 @@ $$P\{a<X\le b\}=F(b)-F(a),\qquad P\{X=b\}=F(b)-F(b-0).$$
 
 分布函数：$F(x)=P\{X\le x\}=\sum_{x_k\le x}p_k$（阶梯函数）。
 
-![离散型分布函数示意](assets/figures/ch2_discrete_cdf.png)
 
 ### 几种常见的离散分布
 
@@ -97,7 +96,6 @@ $$P\{X=k\}=\dfrac{\lambda^k e^{-\lambda}}{k!},\quad k=0,1,2,\ldots\quad(\lambda>
     1. 连续 r.v. 取任一点的概率为 0：$P\{X=a\}=0$。因此 $P\{a\le X\le b\}=P\{a<X<b\}$ 等四种写法概率相同。
     2. **零概率事件 ≠ 不可能事件**。
 
-![连续型在一点概率为 0 的示意](assets/figures/ch2_continuous_point.png)
 
 ### 几种常见的连续分布
 
@@ -112,6 +110,8 @@ $$P\{X=k\}=\dfrac{\lambda^k e^{-\lambda}}{k!},\quad k=0,1,2,\ldots\quad(\lambda>
     记 $X\sim U(a,b)$。分布函数 $F(x)=0$（$x\le a$），$(x-a)/(b-a)$（$a<x<b$），$1$（$x\ge b$）。
 
 ![均匀分布的密度](assets/figures/ch2_uniform.png)
+
+![均匀分布的分布函数](assets/figures/ch2_uniform_cdf.png)
 
 #### （二）指数分布
 
@@ -223,11 +223,59 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
     设 $P\!\left\{X=\dfrac{n\pi}{2}\right\}=\left(\dfrac12\right)^n$（$n=1,2,\ldots$），求 $Y=\sin X$ 的分布律。
 
-    **解。** $\sin\dfrac{n\pi}{2}$ 按 $n\bmod 4$ 循环取 $1,0,-1,0,\ldots$。合并同值概率后得到 $Y$ 在 $\{-1,0,1\}$ 上的分布律（具体合并时对所有使 $\sin=1$、$\sin=-1$、$\sin=0$ 的 $n$ 分别求和）。
+    **解。** $\sin(n\pi/2)$ 按 $n$ 模 4 分类：
+    - $n=4k+1$：$\sin=1$；
+    - $n=4k+3$：$\sin=-1$；
+    - $n$ 为偶数（$n=4k$ 或 $n=4k+2$）：$\sin=0$。
+
+    于是（几何级数，$|r|=1/16$）
+
+    $$
+    \begin{aligned}
+    P\{Y=1\}&=\sum_{k=0}^{\infty}\left(\dfrac12\right)^{4k+1}
+      =\dfrac{1/2}{1-1/16}=\dfrac{8}{15},\\
+    P\{Y=-1\}&=\sum_{k=0}^{\infty}\left(\dfrac12\right)^{4k+3}
+      =\dfrac{1/8}{1-1/16}=\dfrac{2}{15},\\
+    P\{Y=0\}&=\sum_{k=1}^{\infty}\left(\dfrac12\right)^{4k}+\sum_{k=0}^{\infty}\left(\dfrac12\right)^{4k+2}
+      =\dfrac{1/16}{15/16}+\dfrac{1/4}{15/16}=\dfrac{1}{3}.
+    \end{aligned}
+    $$
+
+    三者之和 $8/15+2/15+1/3=1$。
 
 ### 2. 连续情形：由密度求 $Y=g(X)$ 的密度
 
 常用方法：(1) **分布函数法**；(2) **公式法**。
+
+!!! example "例题（$f_X(x)=x/8$，$Y=2X+8$）"
+
+    设 $X$ 具有概率密度
+
+    $$f_X(x)=\begin{cases}x/8,&0<x<4,\\0,&\text{其它,}\end{cases}$$
+
+    求 $Y=2X+8$ 的概率密度。
+
+    **解（公式法）。** $y=2x+8$ 严格增，$x=(y-8)/2$，$\mathrm{d}x/\mathrm{d}y=1/2$。当 $0<x<4$ 时 $8<y<16$，故
+
+    $$f_Y(y)=f_X\!\left(\dfrac{y-8}{2}\right)\cdot\dfrac12
+      =\dfrac{(y-8)/2}{8}\cdot\dfrac12
+      =\dfrac{y-8}{32},\quad 8<y<16$$
+
+    （其它为 0）。亦可先写 $F_Y(y)=P\{2X+8\le y\}=F_X((y-8)/2)$ 再求导，结果相同。
+
+!!! example "例题（$X\sim N(0,1)$，$Y=X^2$）"
+
+    设 $X\sim N(0,1)$，求 $Y=X^2$ 的概率密度。
+
+    **解（分布函数法）。** 对 $y\le0$，$F_Y(y)=0$。对 $y>0$，
+
+    $$F_Y(y)=P\{X^2\le y\}=P\{-|X|\le\sqrt{y}\}=\Phi(\sqrt{y})-\Phi(-\sqrt{y})=2\Phi(\sqrt{y})-1.$$
+
+    求导得
+
+    $$f_Y(y)=\dfrac{1}{\sqrt{y}}\varphi(\sqrt{y})=\dfrac{1}{\sqrt{2\pi y}}e^{-y/2},\quad y>0$$
+
+    （即自由度为 1 的 $\chi^2$ 密度；其它为 0）。
 
 !!! theorem "定理（p62）"
 
@@ -278,42 +326,6 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 | 连续 | 指数 | $\operatorname{Exp}(\lambda)$ | $\lambda e^{-\lambda x}$（$x>0$），无记忆性 |
 | 连续 | 正态 | $N(\mu,\sigma^2)$ | 标准化后查 $\Phi$；$3\sigma$ 原则 |
 
----
 
-## 练习题
-
-!!! example "练习 1"
-
-    设 $X\sim N(0,1)$，计算 $P\{|X|<1.54\}$，并查表求使 $\Phi(z)=0.9$ 的 $z$。
-
-??? success "解答"
-
-    $0.8764$；$z\approx1.28$。
-
-!!! example "练习 2（车门高度）"
-
-    $X\sim N(170,36)$，碰头机会 $\le1\%$，门至少多高？
-
-??? success "解答"
-
-    约 $184$ cm（见正文）。
-
-!!! example "练习 3（函数分布）"
-
-    用正文分布律（$P$: 0.3, 0.2, 0.1, 0.3, 0.1）求 $Y=3X+2$ 与 $Z=X^2$ 的分布律。
-
-??? success "解答"
-
-    见正文例题。
-
-!!! example "练习 4"
-
-    证明：若 $X\sim N(\mu,\sigma^2)$，$Y=aX+b$（$a\neq0$），则 $Y\sim N(a\mu+b,a^2\sigma^2)$。
-
-??? success "解答"
-
-    见正文。
-
----
 
 **下一章预告。** 第 3 章讨论期望、方差与分位数——在分布之上提取最有用的数字特征。→ [第 3 章 随机变量的数字特征](ch3.md)
