@@ -69,7 +69,7 @@ $$E(X)=100\times\dfrac{3}{4}+0\times\dfrac{1}{4}=75.$$
 
 !!! example "例题"
 
-    某新产品市场占有率 $X$ 在 $(0,1)$ 上取值，密度 $f(x)=4(1-x)^3$（$0<x<1$）。求 $E(X)$。
+    某新产品市场占有率 $X$ 在 $(0,1)$ 上取值，密度 $f(x)=4(1-x)^3$（$0\lt x<1$）。求 $E(X)$。
 
     **解。** $E(X)=\int_0^1 4x(1-x)^3\,\mathrm{d}x=\dfrac{1}{5}$。
 
@@ -161,7 +161,7 @@ $$E(X)=100\times\dfrac{3}{4}+0\times\dfrac{1}{4}=75.$$
 
     Pareto 分布最初作为收入分布模型提出，也常用于描述城市人口、股票价格、保险风险、江河流量等。密度为
 
-    $$f(x)=\begin{cases}\alpha x_0^{\alpha} x^{-(\alpha+1)},&x\ge x_0,\\0,&x<x_0,\end{cases}$$
+    $$f(x)=\begin{cases}\alpha x_0^{\alpha} x^{-(\alpha+1)},&x\ge x_0,\\0,&x\lt x_0,\end{cases}$$
 
     其中 $\alpha>1$，$x_0>0$。求 $E(X)$。
 
@@ -203,7 +203,7 @@ $$D(X)=E(X^2)-[E(X)]^2.$$
 
 !!! example "例题（p81）"
 
-    设密度 $f(x)=x$（$0\le x\le1$），$1/(2x)$（$1<x\le e$），其它为 0。求 $E(6X-2)$，$\operatorname{Var}(6X-2)$。
+    设密度 $f(x)=x$（$0\le x\le1$），$1/(2x)$（$1\lt x\le e$），其它为 0。求 $E(6X-2)$，$\operatorname{Var}(6X-2)$。
 
     **解。** 先求 $E(X)$、$E(X^2)$，再用线性与 $D(aX+b)=a^2 D(X)$。
 
@@ -224,7 +224,7 @@ $$D(X)=E(X^2)-[E(X)]^2.$$
 
 !!! definition "定义"
 
-    设 $X$ 是连续 r.v.，$0<p<1$。若实数 $x_p$ 满足 $F(x_p)=p$，即
+    设 $X$ 是连续 r.v.，$0\lt p<1$。若实数 $x_p$ 满足 $F(x_p)=p$，即
 
     $$P\{X\le x_p\}=\int_{-\infty}^{x_p}f(x)\,\mathrm{d}x=p,$$
 

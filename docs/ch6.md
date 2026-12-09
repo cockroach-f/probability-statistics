@@ -70,7 +70,10 @@
 
 若 $X_1,\ldots,X_n$ 来自 $N(\mu,\sigma^2)$，则 $\dfrac{1}{\sigma^2}\sum(X_i-\mu)^2\sim\chi^2(n)$。
 
-![$\chi^2$ 密度随自由度变化](assets/figures/ch6_chi2.png)
+<figure>
+<img alt="不同自由度的卡方密度" src="assets/figures/ch6_chi2.png" />
+<figcaption>图 6-1　$\chi^2$ 分布的密度曲线，自由度 $n=1,4,10,20$。自由度增大时，曲线向右移动并变得平缓。</figcaption>
+</figure>
 
 密度（$y>0$）：$f(y)=\dfrac{1}{2^{n/2}\Gamma(n/2)}y^{n/2-1}e^{-y/2}$。
 
@@ -82,9 +85,17 @@
 
 $$T=\dfrac{X}{\sqrt{Y/n}}\sim t(n).$$
 
-![ $t$ 密度随自由度趋于正态](assets/figures/ch6_t.png)
+<figure>
+<img alt="不同自由度的 t 密度" src="assets/figures/ch6_t.png" />
+<figcaption>图 6-2　$t$ 分布的密度曲线，自由度 $n=1,2,5,+\infty$。自由度增大时，曲线向中间收拢、峰值升高；$n=+\infty$ 时就是标准正态密度。</figcaption>
+</figure>
 
-**性质：** 关于 $t=0$ 对称；$\lim_{n\to\infty}h(t)=\varphi(t)$（标准正态密度）。分位点 $t_\alpha(n)$：$P\{T<t_\alpha(n)\}=\alpha$；有 $t_{1-\alpha}(n)=-t_\alpha(n)$。
+**性质：** 关于 $t=0$ 对称；$\lim_{n\to\infty}h(t)=\varphi(t)$（标准正态密度）。分位点 $t_\alpha(n)$：$P\{T\lt t_\alpha(n)\}=\alpha$；有 $t_{1-\alpha}(n)=-t_\alpha(n)$。
+
+<figure>
+<img alt="t 分布的分位点" src="assets/figures/ch6_t_quantile.png" />
+<figcaption>图 6-3　$t$ 分布的分位点：左侧阴影面积为 $\alpha$，对应分位点 $t_\alpha(n)$；右侧红线对应 $t_{1-\alpha}(n)$。由对称性，$t_{1-\alpha}(n)=-t_\alpha(n)$。</figcaption>
+</figure>
 
 #### （三）$F$ 分布
 
@@ -92,11 +103,13 @@ $$T=\dfrac{X}{\sqrt{Y/n}}\sim t(n).$$
 
 $$F=\dfrac{X/n_1}{Y/n_2}\sim F(n_1,n_2).$$
 
-![ $F$ 分布分位点示意](assets/figures/ch6_F.png)
+<figure>
+<img alt="F 分布的分位点" src="assets/figures/ch6_F.png" />
+<figcaption>图 6-4　$F$ 分布的密度及分位点：左右两侧阴影的面积都是 $\alpha$，左分位点为 $F_\alpha(n_1,n_2)$，右分位点为 $F_{1-\alpha}(n_1,n_2)$。</figcaption>
+</figure>
 
 **性质：** 若 $F\sim F(n_1,n_2)$，则 $1/F\sim F(n_2,n_1)$；若 $T\sim t(n)$，则 $T^2\sim F(1,n)$。分位点关系：$F_{1-\alpha}(n_1,n_2)=1/F_\alpha(n_2,n_1)$。
 
-![正态分位点示意](assets/figures/ch6_quantile_normal.png)
 
 !!! example "例题"
 

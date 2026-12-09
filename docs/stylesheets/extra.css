@@ -52,3 +52,23 @@
 .md-typeset .proof > .admonition-title::before, .md-typeset .proof > summary::before {
   background-color: #78909c; -webkit-mask-image: var(--md-admonition-icon--proof); mask-image: var(--md-admonition-icon--proof);
 }
+
+/* Visible captions under lecture figures */
+.md-typeset figure {
+  margin: 1.1em 0 1.3em;
+  text-align: center;
+}
+.md-typeset figure img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.md-typeset figure figcaption {
+  max-width: 46rem;
+  margin: 0.45em auto 0;
+  font-size: 0.86rem;
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--md-default-fg-color);
+  text-align: center;
+}

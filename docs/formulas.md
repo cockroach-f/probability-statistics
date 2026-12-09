@@ -14,7 +14,7 @@ $$P_n(k)=C_n^k p^k(1-p)^{n-k}$$
 
 ## 第 2 章
 
-$$F(x)=P\{X\le x\},\quad P\{a<X\le b\}=F(b)-F(a)$$
+$$F(x)=P\{X\le x\},\quad P\{a\lt X\le b\}=F(b)-F(a)$$
 
 | 分布 | 公式 |
 |---|---|

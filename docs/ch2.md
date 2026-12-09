@@ -33,7 +33,7 @@
 
 用分布函数计算概率：
 
-$$P\{a<X\le b\}=F(b)-F(a),\qquad P\{X=b\}=F(b)-F(b-0).$$
+$$P\{a\lt X\le b\}=F(b)-F(a),\qquad P\{X=b\}=F(b)-F(b-0).$$
 
 ---
 
@@ -52,7 +52,7 @@ $$P\{a<X\le b\}=F(b)-F(a),\qquad P\{X=b\}=F(b)-F(b-0).$$
 
 #### （一）0-1 分布
 
-$X$ 只可能取 0、1，分布律：$P\{X=1\}=p$，$P\{X=0\}=1-p$（$0<p<1$），记 $X\sim B(1,p)$。
+$X$ 只可能取 0、1，分布律：$P\{X=1\}=p$，$P\{X=0\}=1-p$（$0\lt p<1$），记 $X\sim B(1,p)$。
 
 #### （二）二项分布
 
@@ -88,12 +88,12 @@ $$P\{X=k\}=\dfrac{\lambda^k e^{-\lambda}}{k!},\quad k=0,1,2,\ldots\quad(\lambda>
 
 1. 非负性：$f(x)\ge 0$；
 2. 规范性：$\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=1$；
-3. 对任意实数 $a<b$，$P\{a<X\le b\}=\int_a^b f(x)\,\mathrm{d}x$；
+3. 对任意实数 $a\lt b$，$P\{a\lt X\le b\}=\int_a^b f(x)\,\mathrm{d}x$；
 4. 在 $f$ 的连续点，$F'(x)=f(x)$。
 
 !!! warning "注"
 
-    1. 连续 r.v. 取任一点的概率为 0：$P\{X=a\}=0$。因此 $P\{a\le X\le b\}=P\{a<X<b\}$ 等四种写法概率相同。
+    1. 连续 r.v. 取任一点的概率为 0：$P\{X=a\}=0$。因此 $P\{a\le X\le b\}=P\{a\lt X\lt b\}$ 等四种写法概率相同。
     2. **零概率事件 ≠ 不可能事件**。
 
 
@@ -101,17 +101,23 @@ $$P\{X=k\}=\dfrac{\lambda^k e^{-\lambda}}{k!},\quad k=0,1,2,\ldots\quad(\lambda>
 
 #### （一）均匀分布
 
-若 $X$ 仅在有限区间 $(a,b)$ 上取值，且在其内取值具有“等可能”性，则服从均匀分布：若 $a\le c<c+l\le b$，则 $P\{c<X<c+l\}$ 只与长度 $l$ 有关。
+若 $X$ 仅在有限区间 $(a,b)$ 上取值，且在其内取值具有“等可能”性，则服从均匀分布：若 $a\le c\lt c+l\le b$，则 $P\{c\lt X\lt c+l\}$ 只与长度 $l$ 有关。
 
 !!! definition "定义"
 
     $$f(x)=\begin{cases}\dfrac{1}{b-a},&x\in(a,b),\\0,&\text{其它.}\end{cases}$$
 
-    记 $X\sim U(a,b)$。分布函数 $F(x)=0$（$x\le a$），$(x-a)/(b-a)$（$a<x<b$），$1$（$x\ge b$）。
+    记 $X\sim U(a,b)$。分布函数 $F(x)=0$（$x\le a$），$(x-a)/(b-a)$（$a\lt x\lt b$），$1$（$x\ge b$）。
 
-![均匀分布的密度](assets/figures/ch2_uniform.png)
+<figure>
+<img alt="均匀分布的密度" src="assets/figures/ch2_uniform.png" />
+<figcaption>图 2-1　均匀分布 $U(a,b)$ 的密度：在 $(a,b)$ 上是高度为 $\dfrac{1}{b-a}$ 的水平线段，区间外为 $0$。</figcaption>
+</figure>
 
-![均匀分布的分布函数](assets/figures/ch2_uniform_cdf.png)
+<figure>
+<img alt="均匀分布的分布函数" src="assets/figures/ch2_uniform_cdf.png" />
+<figcaption>图 2-2　均匀分布的分布函数：$x\le a$ 时为 $0$，在 $(a,b)$ 上从 $0$ 直线上升到 $1$，$x\ge b$ 时为 $1$。</figcaption>
+</figure>
 
 #### （二）指数分布
 
@@ -123,9 +129,15 @@ $$P\{X=k\}=\dfrac{\lambda^k e^{-\lambda}}{k!},\quad k=0,1,2,\ldots\quad(\lambda>
 
     记 $X\sim\operatorname{Exp}(\lambda)$。$F(x)=1-e^{-\lambda x}$（$x>0$）。
 
-![指数分布的密度](assets/figures/ch2_exp_pdf.png)
+<figure>
+<img alt="指数分布的密度" src="assets/figures/ch2_exp_pdf.png" />
+<figcaption>图 2-3　指数分布的密度：在 $x=0$ 处最高，随后单调下降，并逐渐趋于 $0$。</figcaption>
+</figure>
 
-![指数分布的分布函数](assets/figures/ch2_exp_cdf.png)
+<figure>
+<img alt="指数分布的分布函数" src="assets/figures/ch2_exp_cdf.png" />
+<figcaption>图 2-4　指数分布的分布函数：从原点出发单调上升，逐渐趋于 $1$。</figcaption>
+</figure>
 
 **无记忆性：** 对任意 $s,t>0$，
 
@@ -137,7 +149,7 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
 !!! definition "定义"
 
-    $$f(x)=\dfrac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\dfrac{(x-\mu)^2}{2\sigma^2}\right),\quad -\infty<x<\infty$$
+    $$f(x)=\dfrac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\dfrac{(x-\mu)^2}{2\sigma^2}\right),\quad -\infty\lt x<\infty$$
 
     （$\sigma>0$），记 $X\sim N(\mu,\sigma^2)$。
 
@@ -148,11 +160,17 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 3. 在 $\mu\pm\sigma$ 处有拐点，以 $x$ 轴为渐近线；
 4. $\mu$ 为位置参数，$\sigma$ 为形状参数。
 
-![正态曲线随 $\mu,\sigma$ 的变化](assets/figures/ch2_normal_curves.png)
+<figure>
+<img alt="正态曲线随标准差的变化" src="assets/figures/ch2_normal_curves.png" />
+<figcaption>图 2-5　三条正态密度曲线，中心相同。$\sigma=0.05$ 的红色曲线最高最尖，$\sigma=0.10$ 次之，$\sigma=1.5$ 的蓝色曲线最矮最平。$\sigma$ 越小，取值越集中在中心附近。</figcaption>
+</figure>
 
 **标准正态分布** $X\sim N(0,1)$：密度 $\varphi(x)=\dfrac{1}{\sqrt{2\pi}}e^{-x^2/2}$，分布函数 $\Phi(x)=\int_{-\infty}^{x}\varphi(t)\,\mathrm{d}t$。查表时用到 $\Phi(-x)=1-\Phi(x)$。
 
-![标准正态密度](assets/figures/ch2_std_normal.png)
+<figure>
+<img alt="标准正态密度" src="assets/figures/ch2_std_normal.png" />
+<figcaption>图 2-6　标准正态密度 $\varphi(x)$，关于纵轴对称。曲线上标出的两个点是拐点，位于 $\pm\sigma$；标准正态的 $\sigma=1$。</figcaption>
+</figure>
 
 !!! example "例题"
 
@@ -168,7 +186,7 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
     若 $X\sim N(\mu,\sigma^2)$，则 $X^*=\dfrac{X-\mu}{\sigma}\sim N(0,1)$。从而
 
-    $$F(x)=P\{X\le x\}=\Phi\!\left(\dfrac{x-\mu}{\sigma}\right),\qquad P\{a<X\le b\}=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right).$$
+    $$F(x)=P\{X\le x\}=\Phi\!\left(\dfrac{x-\mu}{\sigma}\right),\qquad P\{a\lt X\le b\}=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right).$$
 
 !!! example "例题"
 
@@ -251,15 +269,15 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
     设 $X$ 具有概率密度
 
-    $$f_X(x)=\begin{cases}x/8,&0<x<4,\\0,&\text{其它,}\end{cases}$$
+    $$f_X(x)=\begin{cases}x/8,&0\lt x<4,\\0,&\text{其它,}\end{cases}$$
 
     求 $Y=2X+8$ 的概率密度。
 
-    **解（公式法）。** $y=2x+8$ 严格增，$x=(y-8)/2$，$\mathrm{d}x/\mathrm{d}y=1/2$。当 $0<x<4$ 时 $8<y<16$，故
+    **解（公式法）。** $y=2x+8$ 严格增，$x=(y-8)/2$，$\mathrm{d}x/\mathrm{d}y=1/2$。当 $0\lt x<4$ 时 $8\lt y<16$，故
 
     $$f_Y(y)=f_X\!\left(\dfrac{y-8}{2}\right)\cdot\dfrac12
       =\dfrac{(y-8)/2}{8}\cdot\dfrac12
-      =\dfrac{y-8}{32},\quad 8<y<16$$
+      =\dfrac{y-8}{32},\quad 8\lt y<16$$
 
     （其它为 0）。亦可先写 $F_Y(y)=P\{2X+8\le y\}=F_X((y-8)/2)$ 再求导，结果相同。
 
@@ -279,7 +297,7 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
 !!! theorem "定理（p62）"
 
-    设 $X$ 具有密度 $f_X(x)$，$-\infty<x<\infty$，又设 $g(x)$ 处处可导且恒有 $g'(x)>0$（或恒有 $g'(x)<0$），则 $Y=g(X)$ 的密度为
+    设 $X$ 具有密度 $f_X(x)$，$-\infty\lt x<\infty$，又设 $g(x)$ 处处可导且恒有 $g'(x)>0$（或恒有 $g'(x)<0$），则 $Y=g(X)$ 的密度为
 
     $$f_Y(y)=f_X\!\bigl(h(y)\bigr)\,\lvert h'(y)\rvert,$$
 
@@ -289,7 +307,7 @@ $$P\{X>s+t\mid X>s\}=P\{X>t\}.$$
 
     设 $X$ 具有密度 $f(x)=e^{-x}$（$x>0$；其它为 0），求 $Y=X^2$ 的密度。
 
-    **解（分布函数法）。** 对 $y>0$，$F_Y(y)=P\{X^2\le y\}=P\{0<X\le\sqrt{y}\}=\int_0^{\sqrt{y}}e^{-x}\,\mathrm{d}x=1-e^{-\sqrt{y}}$，故
+    **解（分布函数法）。** 对 $y>0$，$F_Y(y)=P\{X^2\le y\}=P\{0\lt X\le\sqrt{y}\}=\int_0^{\sqrt{y}}e^{-x}\,\mathrm{d}x=1-e^{-\sqrt{y}}$，故
 
     $$f_Y(y)=\dfrac{1}{2\sqrt{y}}e^{-\sqrt{y}},\quad y>0.$$
 

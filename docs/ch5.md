@@ -74,7 +74,10 @@ $$\lim_{n\to\infty}P\{|X_n-a|\ge\varepsilon\}=0,$$
 
 **客观背景：** 炮弹落点偏差受瞄准、空气阻力、结构等多因素影响——重要的是总影响。若一个 r.v. 受大量相互独立因素共同影响且无一主导，则往往近似正态。
 
-![二项分布与正态分布的近似（棣莫弗—拉普拉斯）](assets/figures/ch5_clt_hist.png)
+<figure>
+<img alt="二项分布与正态分布的近似" src="assets/figures/ch5_clt_hist.png" />
+<figcaption>图 5-1　$n=5$、$p=2/3$ 时，二项分布的概率（红点）与正态曲线的比较。红点落在正态曲线附近，说明二项分布可用正态分布近似。</figcaption>
+</figure>
 
 !!! theorem "定理四（独立同分布中心极限定理）"
 

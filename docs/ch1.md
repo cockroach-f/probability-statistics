@@ -78,11 +78,20 @@
 | 对立（逆） | $\overline{A}=\Omega-A$ | $A$ 不发生 |
 | 互不相容 | $AB=\varnothing$ | $A,B$ 不能同时发生 |
 
-![包含关系 $A\subset B$](assets/figures/ch1_venn_subset.png)
+<figure>
+<img alt="包含关系 A 在 B 内" src="assets/figures/ch1_venn_subset.png" />
+<figcaption>图 1-1　包含关系 $A\subset B$：小圆 $A$ 整个落在大圆 $B$ 内。$A$ 发生时，$B$ 必发生。</figcaption>
+</figure>
 
-![对立事件 $\overline{A}$](assets/figures/ch1_venn_complement.png)
+<figure>
+<img alt="对立事件" src="assets/figures/ch1_venn_complement.png" />
+<figcaption>图 1-2　对立事件：矩形 $S$ 是样本空间，圆内是事件 $A$，圆外的黄色区域是对立事件 $\overline{A}$。</figcaption>
+</figure>
 
-![互不相容 $AB=\varnothing$](assets/figures/ch1_venn_mutex.png)
+<figure>
+<img alt="互不相容的两个事件" src="assets/figures/ch1_venn_mutex.png" />
+<figcaption>图 1-3　互不相容：$A$、$B$ 两个圆不相交，$AB=\varnothing$，二者不能同时发生。</figcaption>
+</figure>
 
 !!! warning "易错点：互不相容 ≠ 对立"
 
@@ -127,7 +136,7 @@ $$P(A)=\dfrac{k}{n}=\dfrac{|A|}{|\Omega|}.$$
 
 !!! example "例题（次品抽样，p9）"
 
-    设有 $N$ 件产品，其中有 $M$ 件次品。现从 $N$ 件中任取 $n$（$n<N$）件，试在**放回抽样**和**不放回抽样**两种情况下，求 $n$ 件中恰有 $k$ 件（$k\le M$）次品的概率。
+    设有 $N$ 件产品，其中有 $M$ 件次品。现从 $N$ 件中任取 $n$（$n\lt N$）件，试在**放回抽样**和**不放回抽样**两种情况下，求 $n$ 件中恰有 $k$ 件（$k\le M$）次品的概率。
 
     **解。**
 
@@ -212,7 +221,10 @@ $$P(A)=\dfrac{A\text{ 的度量}}{\Omega\text{ 的度量}},$$
 
     **解。** $p=\dfrac{[1/2,2]\text{ 的长度}}{[0,3)\text{ 的长度}}=\dfrac{3/2}{3}=\dfrac{1}{2}$。
 
-![陀螺刻度区间示意](assets/figures/ch1_gyro.png)
+<figure>
+<img alt="均匀陀螺圆周刻度" src="assets/figures/ch1_gyro.png" />
+<figcaption>图 1-4　均匀陀螺的圆周刻度，标出了 $0$、$1/2$、$1$、$2$。停下时接触点落在 $[1/2,2]$ 的概率，等于这段弧长与整圆周长之比。</figcaption>
+</figure>
 
 !!! example "例题（约会问题）"
 
@@ -222,7 +234,10 @@ $$P(A)=\dfrac{A\text{ 的度量}}{\Omega\text{ 的度量}},$$
 
     $$P(A)=1-\dfrac{9}{16}=\dfrac{7}{16}.$$
 
-![约会问题的几何概率区域](assets/figures/ch1_meeting.png)
+<figure>
+<img alt="约会问题的几何概率区域" src="assets/figures/ch1_meeting.png" />
+<figcaption>图 1-5　约会问题：正方形 $G=[0,T]^2$ 是两人到达时刻构成的样本空间；夹在直线 $y=x\pm T/4$ 之间的黄色带形 $g$ 是能够会面的区域 $|x-y|\le T/4$。</figcaption>
+</figure>
 
 ### 频率方法
 
@@ -498,9 +513,12 @@ $$P(A_1A_2\cdots A_n)=P(A_1)P(A_2\mid A_1)\cdots P(A_n\mid A_1\cdots A_{n-1}).$$
 
 !!! example "例题（4 个元件系统，p25）"
 
-    现有 4 个独立工作的元件 1,2,3,4，按如图方式组成甲、乙两个系统，每个元件可靠度均为 $p$（$0<p<1$），比较甲、乙两系统的可靠度。
+    现有 4 个独立工作的元件 1,2,3,4，按如图方式组成甲、乙两个系统，每个元件可靠度均为 $p$（$0\lt p<1$），比较甲、乙两系统的可靠度。
 
-![甲、乙两个系统的结构](assets/figures/ch1_systems.png)
+    <figure>
+    <img alt="甲、乙两个系统的结构" src="assets/figures/ch1_systems.png" />
+    <figcaption>图 1-6　甲系统：元件 1 与 2 串联、3 与 4 串联，两条支路再并联。乙系统：1 与 3 并联、2 与 4 并联，两组再串联。</figcaption>
+    </figure>
 
     **解。** 设 $A_i$ 表示第 $i$ 个元件正常工作，$A,B$ 分别表示系统甲、乙正常工作。则 $A=A_1A_2\cup A_3A_4$，$B=(A_1\cup A_3)(A_2\cup A_4)$。由独立性，
 

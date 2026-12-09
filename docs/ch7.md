@@ -30,7 +30,7 @@
 
 !!! example "例题（p185）"
 
-    总体密度 $f(x)=(\theta+1)x^\theta$（$0<x<1$，$\theta>-1$）。由 $E(X)=\dfrac{\theta+1}{\theta+2}$ 解出 $\theta$，再以 $\bar X$ 替换 $E(X)$ 得矩估计。
+    总体密度 $f(x)=(\theta+1)x^\theta$（$0\lt x<1$，$\theta>-1$）。由 $E(X)=\dfrac{\theta+1}{\theta+2}$ 解出 $\theta$，再以 $\bar X$ 替换 $E(X)$ 得矩估计。
 
 !!! example "例题（p186）"
 
@@ -64,7 +64,7 @@
 
 !!! example "例题（p191）"
 
-    密度 $f(x)=(\theta+1)x^\theta$（$0<x<1$），求 $\theta$ 的 MLE，并与矩估计比较。
+    密度 $f(x)=(\theta+1)x^\theta$（$0\lt x<1$），求 $\theta$ 的 MLE，并与矩估计比较。
 
 !!! example "例题（湖中鱼数）"
 
@@ -102,7 +102,10 @@
 
 ## 7.3 区间估计
 
-![标准正态双侧尾概率（分位点）示意](assets/figures/ch6_quantile_normal.png)
+<figure>
+<img alt="置信区间示意" src="assets/figures/ch7_ci.png" />
+<figcaption>图 7-1　置信区间：两端竖线分别是置信下限和置信上限，中间的橙色点是参数 $\theta$ 的真实值。两端之间的长度描述估计的精度。</figcaption>
+</figure>
 
 点估计不反映误差范围。给定 $\alpha\in(0,1)$，若统计量 $\hat\theta_1,\hat\theta_2$ 满足
 

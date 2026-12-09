@@ -24,7 +24,7 @@ $$F(x,y)=P\{X\le x,\ Y\le y\}.$$
 
 性质：关于 $x,y$ 均不减；$0\le F\le1$；$F(-\infty,y)=F(x,-\infty)=0$，$F(+\infty,+\infty)=1$；右连续；矩形概率
 
-$$P\{x_1<X\le x_2,\ y_1<Y\le y_2\}=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1).$$
+$$P\{x_1\lt X\le x_2,\ y_1\lt Y\le y_2\}=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1).$$
 
 ### 离散型分布律
 
@@ -83,7 +83,10 @@ $P\{X=x_i,Y=y_j\}=p_{ij}\ge0$，$\sum_i\sum_j p_{ij}=1$。
 
 **2. 二维正态分布：** $N(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，密度含指数二次型（标准公式见教材 p97）。边缘均为正态；$\rho=0$ 时独立。
 
-![二维正态联合密度示意](assets/figures/ch4_bivariate_normal.png)
+<figure>
+<img alt="二维正态联合密度曲面" src="assets/figures/ch4_bivariate_normal.png" />
+<figcaption>图 4-1　二维正态分布的联合密度曲面：中间隆起成钟形，离中心越远越低。</figcaption>
+</figure>
 
 ---
 
@@ -113,7 +116,10 @@ $$F_X(x)=F(x,+\infty),\qquad F_Y(y)=F(+\infty,y).$$
 
     求边缘密度及 $P\{X<1/2\}$。
 
-![密度非零区域 $0\le y\le x\le1$](assets/figures/ch4_region_parabola.png)
+<figure>
+<img alt="例题 p102 的三角形区域" src="assets/figures/ch4_region_triangle.png" />
+<figcaption>图 4-2　例题 p102 的密度非零区域：直线 $y=x$ 下方、$x$ 轴上方、$0\le x\le 1$ 围成的三角形，即 $0\le y\le x\le 1$。</figcaption>
+</figure>
 
 !!! example "例题"
 
@@ -121,13 +127,21 @@ $$F_X(x)=F(x,+\infty),\qquad F_Y(y)=F(+\infty,y).$$
 
     求边缘密度（先确定 $(x,y)$ 的范围：$0\le x\le1$ 且 $x^2\le y\le x$）。
 
+<figure>
+<img alt="直线与抛物线之间的区域" src="assets/figures/ch4_region_parabola.png" />
+<figcaption>图 4-3　密度 $f(x,y)=6$ 的非零区域：夹在直线 $y=x$ 与抛物线 $y=x^2$ 之间的黄色区域，$0\le x\le 1$。</figcaption>
+</figure>
+
 !!! example "例题（单位圆上均匀）"
 
     $(X,Y)$ 在 $x^2+y^2\le1$ 上均匀，$f=1/\pi$。当 $|x|\le1$ 时，
 
     $$f_X(x)=\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dfrac{1}{\pi}\,\mathrm{d}y=\dfrac{2}{\pi}\sqrt{1-x^2}.$$
 
-![单位圆均匀分布区域](assets/figures/ch4_unit_circle.png)
+<figure>
+<img alt="单位圆均匀分布区域" src="assets/figures/ch4_unit_circle.png" />
+<figcaption>图 4-4　单位圆 $x^2+y^2\le 1$ 上的二维均匀分布区域（阴影部分）。</figcaption>
+</figure>
 
 !!! example "例题（p103）"
 
@@ -226,7 +240,7 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     $$f_{X\mid Y}(x\mid y)=\dfrac{6/(x+y+1)^4}{2/(y+1)^3}=\dfrac{3(y+1)^3}{(x+y+1)^4}.$$
 
-    (2) 因 $X>0$，$\{-1\le X\le1\}$ 即 $\{0<X\le1\}$。在 $Y=1$ 条件下 $f_{X\mid Y}(x\mid 1)=\dfrac{3\cdot 2^3}{(x+2)^4}=\dfrac{24}{(x+2)^4}$，所以
+    (2) 因 $X>0$，$\{-1\le X\le1\}$ 即 $\{0\lt X\le1\}$。在 $Y=1$ 条件下 $f_{X\mid Y}(x\mid 1)=\dfrac{3\cdot 2^3}{(x+2)^4}=\dfrac{24}{(x+2)^4}$，所以
 
     $$P\{-1\le X\le1\mid Y=1\}=\int_0^{1}\dfrac{24}{(x+2)^4}\,\mathrm{d}x=1-\dfrac{8}{27}=\dfrac{19}{27}.$$
 
@@ -236,15 +250,15 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     **解。**
 
-    $$f_X(x)=\begin{cases}1,&0<x<1,\\0,&\text{其它,}\end{cases}
+    $$f_X(x)=\begin{cases}1,&0\lt x<1,\\0,&\text{其它,}\end{cases}
     \qquad
-    f_{Y\mid X}(y\mid x)=\begin{cases}\dfrac{1}{1-x},&x<y<1,\\0,&\text{其它.}\end{cases}$$
+    f_{Y\mid X}(y\mid x)=\begin{cases}\dfrac{1}{1-x},&x\lt y<1,\\0,&\text{其它.}\end{cases}$$
 
     联合密度
 
-    $$f(x,y)=f_X(x)f_{Y\mid X}(y\mid x)=\begin{cases}\dfrac{1}{1-x},&0<x<y<1,\\0,&\text{其它.}\end{cases}$$
+    $$f(x,y)=f_X(x)f_{Y\mid X}(y\mid x)=\begin{cases}\dfrac{1}{1-x},&0\lt x\lt y<1,\\0,&\text{其它.}\end{cases}$$
 
-    故当 $0<y<1$ 时，
+    故当 $0\lt y<1$ 时，
 
     $$f_Y(y)=\int_0^y\dfrac{1}{1-x}\,\mathrm{d}x=-\ln(1-y),$$
 
@@ -254,13 +268,13 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     设
 
-    $$f(x,y)=\begin{cases}3x,&0\le y<x<1,\\0,&\text{其它.}\end{cases}$$
+    $$f(x,y)=\begin{cases}3x,&0\le y\lt x<1,\\0,&\text{其它.}\end{cases}$$
 
     求：(1) $f_{Y\mid X}(y\mid x)$；(2) $P\{Y\le1/8\mid X=1/4\}$；(3) $P\{Y\le1/8\mid X<1/4\}$。
 
-    **解。** (1) 当 $0<x<1$ 时，$f_X(x)=\int_0^x 3x\,\mathrm{d}y=3x^2$，故
+    **解。** (1) 当 $0\lt x<1$ 时，$f_X(x)=\int_0^x 3x\,\mathrm{d}y=3x^2$，故
 
-    $$f_{Y\mid X}(y\mid x)=\dfrac{3x}{3x^2}=\dfrac{1}{x}\quad(0<y<x).$$
+    $$f_{Y\mid X}(y\mid x)=\dfrac{3x}{3x^2}=\dfrac{1}{x}\quad(0\lt y\lt x).$$
 
     (2) $P\{Y\le1/8\mid X=1/4\}=\int_0^{1/8}4\,\mathrm{d}y=1/2$。
 
@@ -268,7 +282,7 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     $$P\!\left\{Y\le\dfrac18\,\middle|\,X<\dfrac14\right\}=\dfrac{P\{Y\le1/8,\,X<1/4\}}{P\{X<1/4\}}.$$
 
-    分母 $P\{X<1/4\}=\int_0^{1/4}3x^2\,\mathrm{d}x=\dfrac{1}{64}$。分子中 $0\le y\le1/8$、$y<x<1/4$，
+    分母 $P\{X<1/4\}=\int_0^{1/4}3x^2\,\mathrm{d}x=\dfrac{1}{64}$。分子中 $0\le y\le1/8$、$y\lt x<1/4$，
 
     $$P\!\left\{Y\le\dfrac18,\,X<\dfrac14\right\}=\int_0^{1/8}\!\!\int_y^{1/4}3x\,\mathrm{d}x\,\mathrm{d}y=\dfrac{11}{1024}.$$
 
@@ -388,7 +402,7 @@ $X,Y$ 独立 $\Leftrightarrow$ $f(x,y)=f_X(x)f_Y(y)$（在公共连续点），�
 !!! theorem "定理（连续型独立的充要条件）"
 
     若 $(X,Y)$ 有密度 $f$，则 $X,Y$ 相互独立的充要条件是：
-    (1) $f(x,y)\neq0$ 的区域为矩形 $a<x<b,\;c<y<d$（可为无穷）；
+    (1) $f(x,y)\neq0$ 的区域为矩形 $a\lt x\lt b,\;c\lt y\lt d$（可为无穷）；
     (2) 在该区域上 $f(x,y)$ 可写成 $g(x)h(y)$ 的形式。
 
 !!! example "例题"
@@ -498,11 +512,11 @@ $$f_Z(z)=\int_{-\infty}^{+\infty}f(x,z-x)\,\mathrm{d}x=\int_{-\infty}^{+\infty}f
 
     **解（卷积）。** $R$ 的取值范围为 $(0,20)$，$f_R(r)=\int_{-\infty}^{+\infty}f(x)f(r-x)\,\mathrm{d}x$。被积函数非零要求 $0\le x\le10$ 且 $0\le r-x\le10$，即 $\max(0,r-10)\le x\le\min(r,10)$。
 
-    当 $0<r\le10$ 时，
+    当 $0\lt r\le10$ 时，
 
     $$f_R(r)=\int_0^{r}\dfrac{10-x}{50}\cdot\dfrac{10-(r-x)}{50}\,\mathrm{d}x=\dfrac{r\,(r^2-60r+600)}{15000}.$$
 
-    当 $10<r<20$ 时，
+    当 $10\lt r<20$ 时，
 
     $$f_R(r)=\int_{r-10}^{10}\dfrac{10-x}{50}\cdot\dfrac{10-(r-x)}{50}\,\mathrm{d}x=\dfrac{(20-r)^3}{15000}.$$
 
@@ -608,7 +622,7 @@ $$E[g(X,Y)]=\sum_i\sum_j g(x_i,y_j)p_{ij}\quad\text{或}\quad\iint g(x,y)f(x,y)\
 
 !!! example "例题（活塞与气缸）"
 
-    活塞直径 $X\sim N(22.4,0.03^2)$，气缸直径 $Y\sim N(22.5,0.04^2)$，独立。求活塞能装入气缸的概率 $P\{X<Y\}=P\{X-Y<0\}$。
+    活塞直径 $X\sim N(22.4,0.03^2)$，气缸直径 $Y\sim N(22.5,0.04^2)$，独立。求活塞能装入气缸的概率 $P\{X\lt Y\}=P\{X-Y<0\}$。
 
     **解。** $X-Y\sim N(-0.1,0.03^2+0.04^2)$，标准化后查 $\Phi$。
 
@@ -632,7 +646,7 @@ $$E[g(X,Y)]=\sum_i\sum_j g(x_i,y_j)p_{ij}\quad\text{或}\quad\iint g(x,y)f(x,y)\
 
 !!! example "例题（p130）"
 
-    $$f(x,y)=\begin{cases}12xy,&0<y<x^2,\ 0<x<1,\\0,&\text{其它.}\end{cases}$$
+    $$f(x,y)=\begin{cases}12xy,&0\lt y\lt x^2,\ 0\lt x<1,\\0,&\text{其它.}\end{cases}$$
 
     求 $\operatorname{Cov}(X,Y)$，$\rho_{XY}$。
 
