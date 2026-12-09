@@ -98,15 +98,6 @@ flowchart TB
 
     初学者和考试中最容易错的地方。
 
-## 姊妹站点
-
-同系列讲义：
-
-- [复变函数从零到精通](https://cockroach-f.github.io/complex-functions/)
-- [电磁场与电磁波从零到精通](https://cockroach-f.github.io/em-fields-waves/)
-- [量子力学从零到精通](https://cockroach-f.github.io/quantum-mechanics/)
-- [ISAR 目标识别入门与文献带读](https://cockroach-f.github.io/isar-tutorial/)
-
 ---
 
 **下一章。** → [第 1 章 随机事件与概率](ch1.md)
