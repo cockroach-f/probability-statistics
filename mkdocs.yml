@@ -1,12 +1,12 @@
 site_name: 概率论与数理统计从零到精通
-site_description: 概率论与数理统计讲义——从随机事件、随机变量到大数定律与参数估计，配 manim 动画可视化与知识点归纳
+site_description: 概率论与数理统计讲义——从随机事件、随机变量到大数定律与参数估计，配示意图与知识点归纳
 site_author: light
 site_url: https://cockroach-f.github.io/probability-statistics/
 repo_url: https://github.com/cockroach-f/probability-statistics
 repo_name: cockroach-f/probability-statistics
 edit_uri: edit/main/docs/
 use_directory_urls: false
-copyright: Copyright &copy; 2026 light · 教学用途 · 参考《概率论与数理统计》课程资料（未转载原 PPT）
+copyright: Copyright &copy; 2026 light · 教学用途
 
 theme:
   name: material

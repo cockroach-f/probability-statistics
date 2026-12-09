@@ -2,261 +2,263 @@
 
 !!! tip "本章目标"
 
-    1. 会用**矩估计**与**极大似然估计**求点估计量。
-    2. 会按**无偏性、有效性、相合性**评价点估计。
-    3. 会构造正态总体均值与方差的置信区间（$\sigma$ 已知 / 未知），以及两正态总体差的区间；了解大样本比例区间。
+    1. 会用矩法与最大似然法求点估计量。
+    2. 会检验无偏性、比较有效性，了解相合性。
+    3. 会求单个 / 两个正态总体均值与方差的置信区间与单侧置信限。
 
-**本章在全书中的位置。** 第 6 章准备了统计量与抽样分布；本章把它们变成“给未知参数一个说法”（点估计）或“给一个靠谱范围”（区间估计）。假设检验（第 8 章，本站未收录）与区间估计是同一枚硬币的两面。
+**本章在全书中的位置。** 在第 6 章抽样分布之上，用样本给未知参数一个“点”或一个“区间”。
 
 ---
 
-## 7.1 求点估计的方法
+统计推断包括：**参数估计**（点估计、区间估计）与**假设检验**（后续章节）。参数估计中假定总体分布形式已知，未知的是一个或几个参数。
 
-设总体分布函数为 $F(x;\theta)$（或密度 / 分布律），$\theta$ 为未知参数（可以是向量）。用样本构造 $\hat\theta=\hat\theta(X_1,\ldots,X_n)$，称为 $\theta$ 的**点估计量**；代入样本值后得到**估计值**。
+---
 
-### 7.1.1 矩估计法
+## 7.1 点估计
 
-!!! info "基本思想"
+设总体分布类型已知但有未知参数 $\theta$，构造统计量 $\hat\theta=\hat\theta(X_1,\ldots,X_n)$ 称为 $\theta$ 的**估计量**；代入样本值得**估计值**。
 
-    **用样本矩估计总体矩**，再解出参数。
+**引例：** 估计某班男生平均身高，样本 1.65, 1.67, 1.68, 1.78, 1.69，可用样本均值作 $\hat\mu$。又：新生婴儿体重 $X\sim N(\mu,\sigma^2)$，$\mu,\sigma^2$ 未知，抽 100 个婴儿——用样本均值 / 方差估计。
 
-设 $\theta=(\theta_1,\ldots,\theta_k)$。令总体 $j$ 阶原点矩 $\mu_j(\theta)=E(X^j)$ 等于样本 $j$ 阶原点矩 $A_j=\dfrac{1}{n}\sum X_i^j$（$j=1,\ldots,k$），解方程组得 $\hat\theta$。
+寻求估计量的方法：矩估计法、最大似然法、最小二乘法、贝叶斯方法等。这里主要介绍前两种。
 
-!!! example "例题 7.1"
+### （一）矩估计法
 
-    总体均值 $\mu$、方差 $\sigma^2$ 都未知。求矩估计。
+基于“用样本矩替换总体矩”的思想（K. Pearson）。
 
-    **解。** $E(X)=\mu=A_1=\overline{X}$，故 $\hat\mu=\overline{X}$。
-    $E(X^2)=\sigma^2+\mu^2=A_2$，故
+**步骤：** (1) 找关系 $\theta=g(\mu_1,\ldots,\mu_r)$；(2) 用样本矩 $A_k$ 替换得 $\hat\theta$。
 
-    $$\hat\sigma^2=A_2-\overline{X}^2=\dfrac{1}{n}\sum(X_i-\overline{X})^2.$$
+!!! example "例题（p185）"
 
-    （注意矩估计的方差用的是除以 $n$，不是 $n-1$。）
+    总体密度 $f(x)=(\theta+1)x^\theta$（$0<x<1$，$\theta>-1$）。由 $E(X)=\dfrac{\theta+1}{\theta+2}$ 解出 $\theta$，再以 $\bar X$ 替换 $E(X)$ 得矩估计。
 
-!!! example "例题 7.2"
+!!! example "例题（p186）"
 
-    $X\sim U(a,b)$，$a,b$ 未知。求矩估计。
+    总体均值 $\mu$、方差 $\sigma^2$（$>0$）均未知。矩估计：$\hat\mu=\bar X$，$\hat\sigma^2=\dfrac{1}{n}\sum(X_i-\bar X)^2$（二阶中心矩；注意与无偏样本方差 $S^2$ 差 $n/(n-1)$ 因子）。
 
-    **解。** $E(X)=(a+b)/2=\overline{X}$，$D(X)=(b-a)^2/12=B_2$（样本二阶中心矩）。解得
+!!! example "例题（视力）"
 
-    $$\hat a=\overline{X}-\sqrt{3B_2},\qquad \hat b=\overline{X}+\sqrt{3B_2}.$$
+    7 名学生裸眼视力：1.0, 1.2, 0.6, 1.2, 0.9, 1.5, 2.0。则
 
-    若已知 $a=0$，则仅由 $E(X)=b/2$ 得 $\hat b=2\overline{X}$。
+    $$\hat\mu=\bar x=\dfrac{1.0+1.2+0.6+1.2+0.9+1.5+2.0}{7}=\dfrac{8.4}{7}=1.2,$$
 
-!!! example "例题 7.3"
+    $$\hat\sigma^2=\dfrac{1}{7}\sum(x_i-1.2)^2.$$
 
-    总体密度 $f(x)=\begin{cases}\theta x^{\theta-1},&0<x<1,\\0,&\text{其他}\end{cases}$（$\theta>0$）。求 $\theta$ 的矩估计。
+!!! example "例题（p187，$U(a,b)$）"
 
-    **解。** $E(X)=\dfrac{\theta}{\theta+1}=\overline{X}\Rightarrow\hat\theta=\dfrac{\overline{X}}{1-\overline{X}}$。
+    $X\sim U(a,b)$，$a,b$ 未知。由 $E(X)=(a+b)/2$，$D(X)=(b-a)^2/12$，用 $\bar X$、$B_2$ 解出 $\hat a,\hat b$。
 
-### 7.1.2 极大似然估计（MLE）
+### （二）最大似然估计法
 
-!!! info "基本思想"
+基本思想：选择使当前样本出现可能性最大的参数值（高斯提出，费希尔发扬）。
 
-    选择使**样本出现的可能性最大**的参数值。
+**似然函数：** 离散 $L(\theta)=\prod_{i=1}^n P\{X=x_i;\theta\}$；连续 $L(\theta)=\prod_{i=1}^n f(x_i;\theta)$。
 
-**离散：** 似然函数 $L(\theta)=\prod_{i=1}^n P\{X=x_i;\theta\}$。
-**连续：** $L(\theta)=\prod_{i=1}^n f(x_i;\theta)$。
+**步骤：** (1) 写出 $L(\theta)$；(2) 常对 $\ln L$ 求导，解似然方程 $\dfrac{\mathrm{d}}{\mathrm{d}\theta}\ln L=0$（多参数则偏导方程组）。
 
-使 $L(\theta)$ 最大的 $\hat\theta$ 为极大似然估计。常对 $\ln L$ 求导。
+!!! example "例题"
 
-!!! example "例题 7.4"
+    总体分布律：$P\{X=1\}=\theta^2$，$P\{X=2\}=2\theta(1-\theta)$，$P\{X=3\}=(1-\theta)^2$。由样本求 $\theta$ 的 MLE。
 
-    $X\sim P(\lambda)$。似然 $L=\prod\dfrac{\lambda^{x_i}e^{-\lambda}}{x_i!}$，$\ln L=(\sum x_i)\ln\lambda-n\lambda-\cdots$。
+!!! example "例题（p191）"
 
-    $$\dfrac{\partial\ln L}{\partial\lambda}=\dfrac{\sum x_i}{\lambda}-n=0\Rightarrow\hat\lambda=\overline{X}.$$
+    密度 $f(x)=(\theta+1)x^\theta$（$0<x<1$），求 $\theta$ 的 MLE，并与矩估计比较。
 
-!!! example "例题 7.5"
+!!! example "例题（湖中鱼数）"
 
-    $X\sim N(\mu,\sigma^2)$，两参数都未知。MLE 为
-
-    $$\hat\mu=\overline{X},\qquad \hat\sigma^2=\dfrac{1}{n}\sum(X_i-\overline{X})^2.$$
-
-    （与矩估计一致；$\hat\sigma^2$ 仍除以 $n$。）
-
-!!! example "例题 7.6"
-
-    $X\sim U(a,b)$。似然在 $a\le x_{(1)}$ 且 $b\ge x_{(n)}$ 时为 $(b-a)^{-n}$，否则为 0。要使区间最短且盖住全部数据，得
-
-    $$\hat a=X_{(1)},\qquad \hat b=X_{(n)}.$$
-
-    （与矩估计不同！）
-
-!!! example "例题 7.7"
-
-    抽查 7 名学生裸眼视力：$4.4,4.5,4.6,4.8,4.9,5.0,5.1$。设总体 $N(\mu,\sigma^2)$，求 $\mu,\sigma^2$ 的矩估计值 / MLE 值。
-
-    **解。** $\bar x=(4.4+\cdots+5.1)/7=4.757\ldots\approx 4.76$。
-    $\widehat{\sigma^2}=\dfrac{1}{7}\sum(x_i-\bar x)^2$（具体数值按展开计算）。二者公式相同。
+    第一次捕 $r$ 条做记号放回；再捕 $S$ 条，其中有 $k$ 条有记号。用超几何型似然估计总数 $N$，得 $\hat N\approx\dfrac{rS}{k}$（取使 $P\{X=k;N\}$ 最大的整数）。
 
 ---
 
 ## 7.2 点估计的评价标准
 
+估计量是 r.v.，好坏应由多次试验中的表现衡量。常用：**无偏性、有效性、相合性**。
+
 ### 1. 无偏性
 
-!!! definition "定义 7.1"
+若 $E(\hat\theta)=\theta$，则称 $\hat\theta$ 为 $\theta$ 的**无偏估计**。
 
-    若 $E(\hat\theta)=\theta$（对一切 $\theta$），则称 $\hat\theta$ 为 $\theta$ 的**无偏估计**。若 $\lim_{n\to\infty}E(\hat\theta)=\theta$，称**渐近无偏**。
+样本 $k$ 阶矩 $A_k$ 是总体 $k$ 阶矩 $\mu_k$ 的无偏估计。$\bar X$ 无偏估计 $\mu$；$S^2=\dfrac{1}{n-1}\sum(X_i-\bar X)^2$ 无偏估计 $\sigma^2$。
 
-常见结论：$\overline{X}$ 是 $\mu$ 的无偏估计；$S^2=\dfrac{1}{n-1}\sum(X_i-\overline{X})^2$ 是 $\sigma^2$ 的无偏估计；$\dfrac{1}{n}\sum(X_i-\overline{X})^2$ 是渐近无偏但有限样本有偏。
+!!! example "例题"
+
+    $X\sim P(\lambda)$，$\hat\lambda=a\bar X+(1-a)S^2$（$0\le a\le1$）。因 $E(\bar X)=E(S^2)=\lambda$，故该组合仍无偏。
 
 ### 2. 有效性
 
-对同一参数的两个无偏估计，$\operatorname{Var}$ 更小者更**有效**。在所有无偏估计中方差最小者称为**最小方差无偏估计（MVUE）**。
+对同一参数的两个无偏估计，方差更小者更**有效**。具有最小方差的无偏估计称为最小方差无偏估计（MVUE）。
 
-!!! example "例题 7.8"
+!!! example "例题（p195）"
 
-    设 $\hat\mu_1=\overline{X}$，$\hat\mu_2=X_1$，$\hat\mu_3=(X_1+X_n)/2$（i.i.d. 方差 $\sigma^2$）。三者都是 $\mu$ 的无偏估计，且
-
-    $$D(\hat\mu_1)=\sigma^2/n,\quad D(\hat\mu_2)=\sigma^2,\quad D(\hat\mu_3)=\sigma^2/2,$$
-
-    故 $\hat\mu_1$ 比另外两个都有效。
+    总体 $E(X)=\mu$，$D(X)=\sigma^2$。比较 $\hat\mu_1=\bar X$ 与某个加权平均估计的方差，说明样本均值往往更有效。
 
 ### 3. 相合性（一致性）
 
-!!! definition "定义 7.2"
-
-    若 $\hat\theta\xrightarrow{P}\theta$，则称 $\hat\theta$ 为**相合估计**。
-
-由大数定律，$\overline{X}$ 是 $\mu$ 的相合估计。矩估计、MLE 在很宽条件下都具有相合性。
+若 $\hat\theta\xrightarrow{P}\theta$（$n\to\infty$），则称 $\hat\theta$ 为**相合估计**。由大数定律，样本矩通常是总体矩的相合估计。
 
 ---
 
 ## 7.3 区间估计
 
-!!! definition "定义 7.3（置信区间）"
+点估计不反映误差范围。给定 $\alpha\in(0,1)$，若统计量 $\hat\theta_1,\hat\theta_2$ 满足
 
-    对给定 $\alpha\in(0,1)$（常取 0.05），若能找到统计量 $\underline{\theta},\overline{\theta}$，使
+$$P\{\hat\theta_1<\theta<\hat\theta_2\}=1-\alpha,$$
 
-    $$P\{\underline{\theta}<\theta<\overline{\theta}\}=1-\alpha,$$
+则称随机区间 $(\hat\theta_1,\hat\theta_2)$ 为 $\theta$ 的置信水平为 $1-\alpha$ 的**置信区间**；$1-\alpha$ 为置信水平（常用 95%、90%、99%）。
 
-    则称随机区间 $(\underline{\theta},\overline{\theta})$ 为 $\theta$ 的**置信水平为 $1-\alpha$ 的置信区间**。$1-\alpha$ 叫置信度。
+**一般求法：** 寻求**枢轴量**（含且仅含待估参数、分布已知的样本函数），由概率等式解出不等式。
 
-<figure class="video" markdown>
-<video controls preload="metadata" width="100%" poster="assets/posters/C7_ConfidenceInterval.jpg">
-<source src="assets/videos/C7_ConfidenceInterval.mp4" type="video/mp4">
-</video>
-<figcaption>动画 7-1　置信区间：重复抽样时，约 $1-\alpha$ 比例的区间盖住真参数；单次区间要么盖住要么没有。</figcaption>
-</figure>
+![置信区间与双侧尾概率示意](assets/figures/ch7_ci_sketch.png)
 
-### 7.3.1 单个正态总体均值 $\mu$
+### （一）单个正态总体
 
-**（1）$\sigma^2$ 已知：** 枢轴量 $\dfrac{\overline{X}-\mu}{\sigma/\sqrt{n}}\sim N(0,1)$，
+**1. $\sigma^2$ 已知，估 $\mu$**
 
-$$\left(\overline{X}-u_{1-\alpha/2}\dfrac{\sigma}{\sqrt{n}},\ \overline{X}+u_{1-\alpha/2}\dfrac{\sigma}{\sqrt{n}}\right).$$
+枢轴量 $U=\dfrac{\bar X-\mu}{\sigma/\sqrt{n}}\sim N(0,1)$。置信区间：
 
-**（2）$\sigma^2$ 未知：** 枢轴量 $\dfrac{\overline{X}-\mu}{S/\sqrt{n}}\sim t(n-1)$，
+$$\left(\bar X\pm u_{1-\alpha/2}\dfrac{\sigma}{\sqrt{n}}\right).$$
 
-$$\left(\overline{X}-t_{1-\alpha/2}(n-1)\dfrac{S}{\sqrt{n}},\ \overline{X}+t_{1-\alpha/2}(n-1)\dfrac{S}{\sqrt{n}}\right).$$
+!!! example "例题（幼儿身高）"
 
-### 7.3.2 单个正态总体方差 $\sigma^2$
+    5–6 岁幼儿身高正态，抽 9 人：115, 120, 131, 115, 109, 115, 115, 105, 110（cm）。已知 $\sigma=7$，求 $\mu$ 的 95% 置信区间。
 
-枢轴量 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$，
+    **解。** $\bar x=\dfrac{1035}{9}=115$，$u_{0.975}=1.96$，
 
-$$\left(\dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)},\ \dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)}\right).$$
+    $$115\pm1.96\cdot\dfrac{7}{3}\approx115\pm4.57,\quad\text{即 }(110.43,\ 119.57).$$
 
-### 7.3.3 单侧置信区间
+**2. $\sigma^2$ 未知，估 $\mu$**
 
-例如只要下界：$\mu>\overline{X}-t_{1-\alpha}(n-1)S/\sqrt{n}$（$\sigma$ 未知）。
+枢轴量 $T=\dfrac{\bar X-\mu}{S/\sqrt{n}}\sim t(n-1)$。区间：
 
-### 7.3.4 大样本比例 / 0-1 分布
+$$\left(\bar X\pm t_{1-\alpha/2}(n-1)\dfrac{S}{\sqrt{n}}\right).$$
 
-若 $X\sim B(1,p)$，$\hat p=\overline{X}$，大样本时
+!!! example "例题（电线长度）"
 
-$$\hat p\pm u_{1-\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}.$$
+    一批电线长度 $X\sim N(\mu,\sigma^2)$，随机抽取 6 根：0.146, 0.151, 0.149, 0.148, 0.152, 0.151。
 
-### 7.3.5 两个正态总体
+    1. 已知 $\sigma^2=0.6\times10^{-6}$；
+    2. $\sigma$ 未知。
 
-均值差（方差未知但相等）用合并方差与 $t(n_1+n_2-2)$；方差比用 $F$ 分布。
+    求 $\mu$ 的置信水平为 99% 的置信区间。
 
-!!! example "例题 7.9"
+    **解。** $\bar x=0.1495$。(1) 用 $u_{0.995}=2.58$ 与已知 $\sigma$；(2) 先算 $s$，再用 $t_{0.995}(5)$。
 
-    幼儿身高服从正态。抽 5～6 岁儿童 10 人，得 $\bar x=105$，$s=4$（单位 cm）。求 $\mu$ 的置信水平 0.95 的区间（$\sigma$ 未知）。
+**3. $\mu$ 未知，估 $\sigma^2$**
 
-    **解。** $t_{0.975}(9)\approx 2.262$，$2.262\cdot 4/\sqrt{10}\approx 2.86$，区间约 $(102.14,\ 107.86)$。
+枢轴量 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$。区间：
 
-!!! example "例题 7.10"
+$$\left(\dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)},\ \dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)}\right)$$
 
-    自动包装机洗衣粉重量 $\sim$ 正态。抽 10 袋得 $\bar x=501$，$s=1.2$（克）。求 $\sigma^2$ 的 0.95 置信区间。
+（分位点注意左右尾约定，查表）。
 
-    **解。** $(n-1)s^2=9\times 1.44=12.96$。查 $\chi^2_{0.025}(9)$、$\chi^2_{0.975}(9)$ 代入公式。
+!!! example "例题（洗衣粉，p202）"
 
-!!! example "例题 7.11"
+    自动包装机重量服从正态，抽 12 袋：1001, 1004, 1003, 997, 999, 1000, …。求方差或标准差的置信区间。
 
-    抽 100 件产品，60 件合格。求合格率 $p$ 的近似 0.95 置信区间。
+### （二）单侧置信限
 
-    **解。** $\hat p=0.6$，$u_{0.975}=1.96$，半宽 $1.96\sqrt{0.6\times 0.4/100}\approx 0.096$，区间约 $(0.504,\ 0.696)$。
+例如 $\sigma^2$ 未知时 $\mu$ 的单侧：由 $t$ 枢轴量得
 
-!!! warning "易错点"
+$$P\!\left\{\mu<\bar X+t_{1-\alpha}(n-1)\dfrac{S}{\sqrt{n}}\right\}=1-\alpha$$
 
-    1. 置信水平 0.95 **不是**“参数落在这个已算出的区间的概率是 0.95”——参数是常数；概率是对随机区间而言的。
-    2. $\sigma$ 未知时用 $t$ 而不是 $u$；不要用错自由度。
-    3. 方差区间的分位数：分子相同，分母左边用较大的 $\chi^2_{1-\alpha/2}$，右边用较小的 $\chi^2_{\alpha/2}$。
+（单侧上限）；类似有单侧下限。
+
+!!! example "例题（灯泡寿命）"
+
+    抽 5 只灯泡寿命：1050, 1100, 1120, 1250, 1280（小时），服从正态。求 $\mu$ 的置信水平 0.95 的**单侧置信下限**。
+
+    **解。** $\bar x=1160$，$s^2=\dfrac{1}{4}\sum(x_i-\bar x)^2$，自由度 4，$t_{0.95}(4)$ 查表，下限为 $\bar x-t_{0.95}(4)\dfrac{s}{\sqrt{5}}$。
+
+一个正态总体均值、方差的置信区间与单侧置信限汇总见教材 p207 表。
+
+### （0-1）分布参数的大样本区间估计（了解）
+
+$n>50$ 时，由 CLT，$\dfrac{\sqrt{n}(\bar X-p)}{\sqrt{p(1-p)}}$ 近 $N(0,1)$，解出 $p$ 的近似置信区间（或把分母中 $p$ 换成 $\bar X$ 得简化形式）。
+
+!!! example "例题"
+
+    抽 100 个样品，60 个一级品，求一级品率 $p$ 的 95% 置信区间。
+
+    **解。** $\hat p=0.6$，$u_{0.975}=1.96$，
+
+    $$0.6\pm1.96\sqrt{\dfrac{0.6\times0.4}{100}}=0.6\pm0.096,\quad(0.504,\ 0.696).$$
+
+### （三）两个正态总体
+
+设 $X\sim N(\mu_1,\sigma_1^2)$，$Y\sim N(\mu_2,\sigma_2^2)$ 独立，样本容量 $n_1,n_2$。
+
+- **均值差**（方差相等未知）：用合并方差 $S_w^2$ 与 $t(n_1+n_2-2)$。
+- **方差比**：枢轴量 $F=S_1^2/S_2^2\sim F(n_1-1,n_2-1)$。
+
+!!! example "例题（步枪子弹）"
+
+    Ⅰ型子弹 10 发：$\bar x=500$，$s_1=1.10$；Ⅱ型 20 发：$\bar y=496$，$s_2=1.20$。两总体近似正态且方差相等。求 $\mu_1-\mu_2$ 的 95% 置信区间。
+
+    **解。** $t_{0.975}(28)=2.0484$，
+
+    $$S_w^2=\dfrac{9\times1.10^2+19\times1.20^2}{28},\quad S_w\approx1.1688.$$
+
+    区间 $\left(500-496\pm2.0484\cdot1.1688\sqrt{\dfrac{1}{10}+\dfrac{1}{20}}\right)\approx(4\pm0.93)$。下限大于 0，认为 $\mu_1>\mu_2$。
+
+!!! example "例题（钢管内径）"
+
+    机器 A：18 只，$s_1^2=0.34$；机器 B：13 只，$s_2^2=0.29$。求 $\sigma_1^2/\sigma_2^2$ 的 90% 置信区间。
+
+    **解。** $F_{0.95}(17,12)=2.59$，$F_{0.05}(17,12)=1/F_{0.95}(12,17)=1/2.38$。
+
+    $$\left(\dfrac{0.34/0.29}{F_{0.95}(17,12)},\ \dfrac{0.34/0.29}{F_{0.05}(17,12)}\right)$$
+
+    代入 $s_1^2/s_2^2=0.34/0.29$ 与上述 $F$ 分位点即可。
+
+两总体汇总表见教材 p207。
 
 ---
 
 ## 本章知识点归纳总结
 
-| 方法 / 标准 | 要点 |
+| 主题 | 要点 |
 |---|---|
-| 矩估计 | 样本矩 = 总体矩 |
+| 矩估计 | 样本矩换总体矩 |
 | MLE | 最大化似然 / 对数似然 |
-| 无偏 | $E(\hat\theta)=\theta$；$S^2$ 除 $n-1$ |
-| 有效 | 无偏中方差小者优 |
-| 相合 | $\hat\theta\xrightarrow{P}\theta$ |
-| 均值区间 | $\sigma$ 知用 $u$；不知用 $t$ |
-| 方差区间 | 用 $\chi^2(n-1)$ |
-| 比例区间 | 大样本正态近似 |
+| 评价 | 无偏、有效、相合 |
+| 区间估计 | 枢轴量 + 分位点；正态单总体三种；两总体均值差与方差比 |
 
 ---
 
 ## 练习题
 
-!!! example "练习 1"
+!!! example "练习 1（视力）"
 
-    $X\sim\operatorname{Exp}(\lambda)$（密度 $\lambda e^{-\lambda x}$，$x>0$）。求 $\lambda$ 的矩估计与 MLE。
-
-??? success "解答"
-
-    $E(X)=1/\lambda=\overline{X}\Rightarrow\hat\lambda=1/\overline{X}$。MLE 同样：$\ln L=n\ln\lambda-\lambda\sum x_i$，得 $\hat\lambda=1/\overline{X}$。
-
-!!! example "练习 2"
-
-    说明为何 $\dfrac{1}{n}\sum(X_i-\overline{X})^2$ 不是 $\sigma^2$ 的无偏估计，而其 $n/(n-1)$ 倍才是。
+    用正文 7 个视力数据求 $\mu$ 与 $\sigma^2$ 的矩估计值。
 
 ??? success "解答"
 
-    期望为 $\dfrac{n-1}{n}\sigma^2$。乘以 $n/(n-1)$ 即得 $S^2$。
+    $\hat\mu=1.2$；$\hat\sigma^2=\frac17\sum(x_i-1.2)^2$。
 
-!!! example "练习 3"
+!!! example "练习 2（幼儿身高）"
 
-    $\sigma=0.1$ 已知，$n=16$，$\bar x=2.05$。求 $\mu$ 的 0.99 置信区间。
-
-??? success "解答"
-
-    $u_{0.995}\approx 2.576$，半宽 $2.576\times 0.1/4=0.0644$，区间 $(1.9856,\ 2.1144)$。
-
-!!! example "练习 4"
-
-    比较：同一正态样本，$\sigma$ 未知时的 $t$ 区间通常比“误用 $u$ 且把 $s$ 当 $\sigma$”更宽。为什么？
+    重做 $\sigma=7$、$n=9$、95% 的 $\mu$ 置信区间。
 
 ??? success "解答"
 
-    $t_{1-\alpha/2}(n-1)>u_{1-\alpha/2}$（$n$ 有限），且用 $S$ 估计 $\sigma$ 带来额外不确定性，区间更宽才能保持同样置信水平。
+    $(110.43,\ 119.57)$。
 
-!!! example "练习 5"
+!!! example "练习 3（步枪）"
 
-    两独立正态样本，$n_1=n_2=10$，测得某种性能差。写出 $\mu_1-\mu_2$ 的置信区间所用枢轴量（方差未知相等）。
+    说明正文步枪例中为何由置信下限 $>0$ 推断 $\mu_1>\mu_2$。
 
 ??? success "解答"
 
-    $\dfrac{(\overline{X}-\overline{Y})-(\mu_1-\mu_2)}{S_w\sqrt{1/10+1/10}}\sim t(18)$。
+    整个区间在 0 右侧，以 95% 置信水平认为均值差为正。
 
-!!! note "未覆盖章节"
+!!! example "练习 4（灯泡单侧）"
 
-    课件框架中的第 8 章假设检验、第 9 章方差分析与回归分析不在本站范围内，请以课堂与教材为准。
+    写出灯泡寿命 0.95 单侧置信下限的公式并代入 $\bar x=1160$。
+
+??? success "解答"
+
+    $\bar x-t_{0.95}(4)s/\sqrt{5}$（先算 $s$）。
 
 ---
 
-**下一章。** → [全课程总结](summary.md) · [公式速查](formulas.md)
+← [第 6 章](ch6.md) · [全书总结](summary.md)

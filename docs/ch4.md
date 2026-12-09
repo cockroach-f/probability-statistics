@@ -2,71 +2,119 @@
 
 !!! tip "本章目标"
 
-    1. 掌握二维联合分布函数、联合分布律与联合密度，会求边缘分布。
-    2. 会求条件分布，会判断随机变量的独立性。
-    3. 会求二维随机变量函数（和、商、极值等）的分布。
-    4. 掌握 $E(X+Y)$、$E(XY)$、协方差、相关系数；理解不相关与独立的关系。
+    1. 会写二维离散分布律与连续联合密度，会由联合求边缘与条件。
+    2. 会判断独立性；会求简单二维函数（和、商、极值）的分布。
+    3. 掌握 $E(X\pm Y)$、$D(X\pm Y)$、协方差与相关系数；分清“独立”与“不相关”。
 
-**课件结构。** 前半份幻灯覆盖 §4.1–§4.5（联合、边缘、条件、独立性、函数分布），后半份覆盖 §4.6–§4.7（数字特征、矩与相关）。本站合并为一章。
+**本章在全书中的位置。** 把第 2–3 章的“一个数”推广到“一对数/一组数”。抽样分布、回归分析都建立在多维框架上。
 
 ---
 
 ## 4.1 多维随机变量及其联合分布
 
-!!! definition "定义 4.1（二维随机变量与联合分布函数）"
+**引例：** $E_1$ 任取一人测身高 $X$ 与体重 $Y$；$E_2$ 射击一枪观察弹着点 $(X,Y)$。
 
-    若 $X(\omega),Y(\omega)$ 都是随机变量，则称 $(X,Y)$ 为**二维随机变量**（随机向量）。联合分布函数为
+!!! definition "定义"
 
-    $$F(x,y)=P\{X\le x,\,Y\le y\}.$$
+    若 $X,Y$ 均为定义在同一 $\Omega$ 上的 r.v.，则称 $(X,Y)$ 为**二维随机变量**（二维随机向量）。
 
-**离散型：** 联合分布律 $p_{ij}=P\{X=x_i,Y=y_j\}$，满足 $p_{ij}\ge 0$，$\sum_i\sum_j p_{ij}=1$。
+### 分布函数
 
-**连续型：** 联合密度 $f(x,y)\ge 0$，
+$$F(x,y)=P\{X\le x,\ Y\le y\}.$$
 
-$$F(x,y)=\int_{-\infty}^{y}\int_{-\infty}^{x} f(u,v)\,\mathrm{d}u\,\mathrm{d}v,\qquad P\{(X,Y)\in G\}=\iint_G f(x,y)\,\mathrm{d}x\mathrm{d}y.$$
+性质：关于 $x,y$ 均不减；$0\le F\le1$；$F(-\infty,y)=F(x,-\infty)=0$，$F(+\infty,+\infty)=1$；右连续；矩形概率
 
-!!! example "例题 4.1"
+$$P\{x_1<X\le x_2,\ y_1<Y\le y_2\}=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1).$$
 
-    袋中 10 白 6 黑，任取 2 球。令 $X=$ 白球数，$Y=$ 黑球数。注意 $X+Y=2$，写出可能取值。
+### 离散型分布律
 
-    **解。** $(X,Y)$ 只能取 $(0,2),(1,1),(2,0)$，概率由超几何给出：
+$P\{X=x_i,Y=y_j\}=p_{ij}\ge0$，$\sum_i\sum_j p_{ij}=1$。
 
-    $$P\{X=k\}=\dfrac{C_{10}^k C_6^{2-k}}{C_{16}^2},\quad k=0,1,2.$$
+!!! example "例题（p92）"
 
-!!! example "例题 4.2"
+    袋中 16 个小球（10 白 6 黑），不放回取两次。令
 
-    $(X,Y)$ 的联合密度为 $f(x,y)=c$ 当 $x>0,y>0,x+y<1$，否则为 0。求 $c$。
+    $$X=\begin{cases}1,&\text{第 1 次黑},\\0,&\text{第 1 次白},\end{cases}
+    \quad
+    Y=\begin{cases}1,&\text{第 2 次黑},\\0,&\text{第 2 次白}.\end{cases}$$
 
-    **解。** $\iint_{x>0,y>0,x+y<1} c\,\mathrm{d}x\mathrm{d}y=c\cdot\tfrac12=1\Rightarrow c=2$。
+    求 $(X,Y)$ 的分布律。
+
+    **解。** $P\{X=1,Y=1\}=\dfrac{6}{16}\cdot\dfrac{5}{15}=\dfrac{1}{8}$，$P\{X=1,Y=0\}=\dfrac{6}{16}\cdot\dfrac{10}{15}=\dfrac{1}{4}$，$P\{X=0,Y=1\}=\dfrac{10}{16}\cdot\dfrac{6}{15}=\dfrac{1}{4}$，$P\{X=0,Y=0\}=\dfrac{10}{16}\cdot\dfrac{9}{15}=\dfrac{3}{8}$。
+
+!!! example "思考题"
+
+    $X$ 在 $1,2,3,4$ 中等可能取值，$Y$ 在 $1$ 至 $X$ 中等可能取整数值。求 $(X,Y)$ 的分布律和 $F(2,2)$。
+
+    **解。** $P\{X=i,Y=j\}=\dfrac{1}{4}\cdot\dfrac{1}{i}$（$1\le j\le i\le4$）。表格：
+
+    | $Y\backslash X$ | 1 | 2 | 3 | 4 |
+    |---|---|---|---|---|
+    | 1 | $1/4$ | $1/8$ | $1/12$ | $1/16$ |
+    | 2 | 0 | $1/8$ | $1/12$ | $1/16$ |
+    | 3 | 0 | 0 | $1/12$ | $1/16$ |
+    | 4 | 0 | 0 | 0 | $1/16$ |
+
+    $F(2,2)=P\{X\le2,Y\le2\}=\dfrac14+\dfrac18+\dfrac18=\dfrac12$。
+
+!!! example "例题（p93）"
+
+    把三个小球等可能放入编号 1,2,3 的三个盒子，$X=$ 落入盒 1 的球数，$Y=$ 落入盒 2 的球数。求分布律，并计算 $P\{X=Y\}$，$P\{X>Y\}$。
+
+    **解。** 总结果 $3^3=27$。$(X,Y)$ 可能值满足 $x+y\le3$。可算得 $P\{X=Y\}=\dfrac{7}{27}$，$P\{X>Y\}=\dfrac{10}{27}$（详见联合表）。
+
+### 连续型概率密度
+
+若 $F(x,y)=\int_{-\infty}^{y}\int_{-\infty}^{x}f(u,v)\,\mathrm{d}u\mathrm{d}v$，则称 $f$ 为联合密度。性质：$f\ge0$；$\iint f=1$；落在平面区域 $G$ 的概率等于 $f$ 在 $G$ 上的二重积分。
+
+!!! example "例题（p95）"
+
+    $$f(x,y)=\begin{cases}6e^{-2x-3y},&x>0,y>0,\\0,&\text{其它.}\end{cases}$$
+
+    1. 求 $F(x,y)$；
+    2. 求 $P\{X<1,Y<1\}$，$P\{X<1,Y>1\}$，$P\{X>Y\}$。
+
+    **解。** 对 $x>0,y>0$，$F(x,y)=(1-e^{-2x})(1-e^{-3y})$。其余用积分计算。
+
+![二维正态联合密度示意](assets/figures/ch4_bivariate_normal.png)
+
+### 两个常见的二维连续分布
+
+**1. 二维均匀分布：** $D$ 面积为 $S$，则 $f(x,y)=1/S$（$(x,y)\in D$），其它为 0。落在子区域 $A\subset D$ 的概率与 $A$ 面积成正比。
+
+**2. 二维正态分布：** $N(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，密度含指数二次型（标准公式见教材 p97）。边缘均为正态；$\rho=0$ 时独立。
 
 ---
 
 ## 4.2 边缘分布
 
-!!! definition "定义 4.2（边缘分布）"
+$$F_X(x)=F(x,+\infty),\qquad F_Y(y)=F(+\infty,y).$$
 
-    $$F_X(x)=F(x,+\infty)=P\{X\le x\},\qquad F_Y(y)=F(+\infty,y).$$
+离散：$P\{X=x_i\}=\sum_j p_{ij}$。连续：$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm{d}y$。
 
-    离散：$P\{X=x_i\}=\sum_j p_{ij}$。连续：$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm{d}y$。
+!!! example "例题（p102）"
 
-<figure class="video" markdown>
-<video controls preload="metadata" width="100%" poster="assets/posters/C4_JointMarginal.jpg">
-<source src="assets/videos/C4_JointMarginal.mp4" type="video/mp4">
-</video>
-<figcaption>动画 4-1　联合密度是“小山”；边缘密度是把小山沿一个方向压扁后的影子。</figcaption>
-</figure>
+    $$f(x,y)=\begin{cases}\dfrac{24}{5}y(2-x),&0\le x\le1,\ 0\le y\le x,\\0,&\text{其它.}\end{cases}$$
 
-!!! example "例题 4.3"
+    求边缘密度及 $P\{X<1/2\}$。
 
-    $(X,Y)$ 在单位圆 $x^2+y^2\le 1$ 上均匀分布，$f=1/\pi$。求边缘密度 $f_X$。
+![密度非零区域 $0\le y\le x\le1$](assets/figures/ch4_region_parabola.png)
 
-    **解。** 对固定 $x\in(-1,1)$，$y$ 从 $-\sqrt{1-x^2}$ 到 $\sqrt{1-x^2}$：
+!!! example "例题"
 
-    $$f_X(x)=\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dfrac{1}{\pi}\,\mathrm{d}y=\dfrac{2\sqrt{1-x^2}}{\pi},\quad |x|<1.$$
+    $$f(x,y)=\begin{cases}6,&x^2\le y\le x,\\0,&\text{其它.}\end{cases}$$
 
-    **注意：** 联合均匀**不意味着**边缘是均匀的。
+    求边缘密度（先确定 $(x,y)$ 的范围：$0\le x\le1$ 且 $x^2\le y\le x$）。
 
-!!! example "例题 4.4（二维正态的边缘）"
+!!! example "例题（单位圆上均匀）"
+
+    $(X,Y)$ 在 $x^2+y^2\le1$ 上均匀，$f=1/\pi$。当 $|x|\le1$ 时，
+
+    $$f_X(x)=\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dfrac{1}{\pi}\,\mathrm{d}y=\dfrac{2}{\pi}\sqrt{1-x^2}.$$
+
+![单位圆均匀分布区域](assets/figures/ch4_unit_circle.png)
+
+!!! example "例题（p103）"
 
     若 $(X,Y)\sim N(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，则边缘 $X\sim N(\mu_1,\sigma_1^2)$，$Y\sim N(\mu_2,\sigma_2^2)$（与 $\rho$ 无关）。
 
@@ -74,221 +122,157 @@ $$F(x,y)=\int_{-\infty}^{y}\int_{-\infty}^{x} f(u,v)\,\mathrm{d}u\,\mathrm{d}v,\
 
 ## 4.3 条件分布
 
-!!! definition "定义 4.3（条件分布）"
+离散：若 $P\{Y=y_j\}>0$，则 $P\{X=x_i\mid Y=y_j\}=p_{ij}/P\{Y=y_j\}$。
 
-    离散：在 $X=x_i$（$P\{X=x_i\}>0$）条件下，
-
-    $$P\{Y=y_j\mid X=x_i\}=\dfrac{p_{ij}}{P\{X=x_i\}}.$$
-
-    连续：在 $f_X(x)>0$ 处，条件密度
-
-    $$f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}.$$
-
-!!! example "例题 4.5"
-
-    $(X,Y)$ 在单位圆上均匀。求 $f_{Y\mid X}(y\mid x)$。
-
-    **解。** $f_X(x)=2\sqrt{1-x^2}/\pi$（$|x|<1$），故当 $|y|\le\sqrt{1-x^2}$ 时
-
-    $$f_{Y\mid X}(y\mid x)=\dfrac{1/\pi}{2\sqrt{1-x^2}/\pi}=\dfrac{1}{2\sqrt{1-x^2}}.$$
-
-    即：给定 $X=x$ 后，$Y$ 在对称区间上**均匀**。
+连续：在适当条件下，$f_{X\mid Y}(x\mid y)=f(x,y)/f_Y(y)$（$f_Y(y)>0$）。
 
 ---
 
 ## 4.4 随机变量的独立性
 
-!!! definition "定义 4.4（独立性）"
-
-    若对一切 $x,y$ 有 $F(x,y)=F_X(x)F_Y(y)$，则称 $X,Y$ **相互独立**。等价条件：
-
-    - 离散：$p_{ij}=P\{X=x_i\}P\{Y=y_j\}$；
-    - 连续：$f(x,y)=f_X(x)f_Y(y)$（几乎处处）。
-
-!!! theorem "定理 4.1"
-
-    若 $X,Y$ 独立，$g,h$ 为（可测）函数，则 $g(X)$ 与 $h(Y)$ 也独立。
-
-!!! example "例题 4.6"
-
-    二维正态 $(X,Y)$ 中，$X$ 与 $Y$ 独立的充要条件是 $\rho=0$。
-
-!!! warning "易错点：边缘不能唯一确定联合"
-
-    相同的边缘可以对应相依的联合，也可以对应独立的联合。判断独立必须回到联合是否等于边缘乘积，不能只看边缘。
-
-!!! example "例题 4.7"
-
-    $(X,Y)$ 在三角形区域 $D=\{x\ge 0,y\ge 0,x+y\le 1\}$ 上均匀。判断独立性。
-
-    **解。** $f=2$（在 $D$ 上）。$f_X(x)=\int_0^{1-x}2\,\mathrm{d}y=2(1-x)$（$0<x<1$），同理 $f_Y(y)=2(1-y)$。乘积 $4(1-x)(1-y)$ 不等于 $2$，故**不独立**。
+若对任意 $x,y$，$F(x,y)=F_X(x)F_Y(y)$（等价：离散 $p_{ij}=P\{X=x_i\}P\{Y=y_j\}$；连续 $f(x,y)=f_X(x)f_Y(y)$ a.e.），则称 $X,Y$ **相互独立**。
 
 ---
 
 ## 4.5 多维随机变量函数的分布
 
-常见题型：求 $Z=X+Y$、$Z=XY$、$Z=\max(X,Y)$、$Z=\min(X,Y)$ 的分布。
-
-**独立连续和的密度（卷积）：**
-
-$$f_Z(z)=\int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)\,\mathrm{d}x.$$
-
-!!! example "例题 4.8"
-
-    $X,Y$ 独立且同服从 $\operatorname{Exp}(\lambda)$。求 $Z=X+Y$ 的密度。
-
-    **解。**
-
-    $$f_Z(z)=\int_0^z \lambda e^{-\lambda x}\cdot\lambda e^{-\lambda(z-x)}\,\mathrm{d}x=\lambda^2 e^{-\lambda z}z,\quad z>0$$
-
-    （Erlang / $\Gamma(2,\lambda)$ 分布）。
-
-!!! example "例题 4.9（并联 / 串联寿命）"
-
-    两独立子系统寿命 $X,Y$，系统寿命 $Z=\max(X,Y)$（并联）或 $W=\min(X,Y)$（串联）。若 $X,Y$ 有连续分布函数 $F$，则
-
-    $$F_Z(z)=F(z)^2,\qquad F_W(w)=1-\bigl(1-F(w)\bigr)^2.$$
+常用分布函数法或卷积公式。例如独立时 $Z=X+Y$ 的密度为卷积 $f_X*f_Y$。
 
 ---
 
 ## 4.6 多维随机变量的数字特征
 
-!!! success "关键公式"
+### 二维函数的期望
 
-    $$E(X+Y)=E(X)+E(Y)\quad\text{（恒成立）},$$
+$$E[g(X,Y)]=\sum_i\sum_j g(x_i,y_j)p_{ij}\quad\text{或}\quad\iint g(x,y)f(x,y)\,\mathrm{d}x\mathrm{d}y.$$
 
-    $$E\bigl(g(X,Y)\bigr)=\sum\sum g(x_i,y_j)p_{ij}\ \text{或}\ \iint g(x,y)f(x,y)\,\mathrm{d}x\mathrm{d}y.$$
+!!! example "例题"
 
-    独立时 $E(XY)=E(X)E(Y)$。
+    设 $(X,Y)$ 的分布律为
 
-!!! example "例题 4.10"
+    | $X\backslash Y$ | 1 | 2 | 3 |
+    |---|---|---|---|
+    | 0 | 0.1 | 0.2 | 0.1 |
+    | 1 | 0.3 | 0.1 | 0.2 |
 
-    $X\sim B(n,p)$。把 $X$ 写成 $n$ 个独立 0-1 之和，立刻得 $E(X)=np$，$D(X)=np(1-p)$。
+    求 $E(X+Y)$ 和 $E(XY)$。
 
-!!! example "例题 4.11"
+    **解。** $E(X)=0\cdot0.4+1\cdot0.6=0.6$，$E(Y)=1\cdot0.4+2\cdot0.3+3\cdot0.3=1.9$，故 $E(X+Y)=2.5$。$E(XY)=1\cdot1\cdot0.3+1\cdot2\cdot0.1+1\cdot3\cdot0.2=1.1$。
 
-    将 $r$ 个球独立地放入 $N$ 个盒，每球入各盒等概率。令 $X=$ 空盒数。求 $E(X)$。
+!!! example "例题"
 
-    **解。** 令 $X_i=1$ 表示第 $i$ 盒空，则 $P\{X_i=1\}=\bigl(1-1/N\bigr)^r$，$X=\sum X_i$，
+    $$f(x,y)=\begin{cases}8xy,&0\le x\le y\le1,\\0,&\text{其它.}\end{cases}$$
 
-    $$E(X)=N\bigl(1-1/N\bigr)^r.$$
+    求 $E(XY)$，$E(X)$。
 
-    （指示变量法：不需要 $X_i$ 独立也能加期望。）
+**期望性质：** $E(aX+bY)=aE(X)+bE(Y)$；独立时 $E(XY)=E(X)E(Y)$。
+
+!!! example "例题（p125，有球的盒子数）"
+
+    将 $r$ 个球放入 $N$ 个盒，每球等可能。求有球的盒子数 $X$ 的期望。
+
+    **解。** 令 $X_i=1$ 若第 $i$ 盒有球，否则 0。则 $X=\sum X_i$，$E(X_i)=1-(1-1/N)^r$，故 $E(X)=N\!\left[1-(1-1/N)^r\right]$。
+
+!!! example "例题（民航停车）"
+
+    20 位旅客、10 个车站，每人等可能下车且独立。$X=$ 停车次数。令 $X_i=$“第 $i$ 站有人下”，则 $E(X_i)=1-(9/10)^{20}$，$E(X)=10\!\left[1-(9/10)^{20}\right]$。
+
+**方差：** 独立时 $D(X\pm Y)=D(X)+D(Y)$；一般 $D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)$。
+
+!!! example "例题（p126）"
+
+    $X\sim B(n,p)$，用 $X=\sum_{i=1}^n X_i$（$X_i\sim B(1,p)$ 独立）得 $E(X)=np$，$D(X)=np(1-p)$。
+
+!!! example "例题"
+
+    $X\sim U(1,3)$，$Y\sim N(2,4)$ 独立。求 $E(3X-4Y-1)$，$D(3X-4Y-1)$。
+
+    **解。** $E(X)=2$，$D(X)=(2)^2/12=1/3$；$E(Y)=2$，$D(Y)=4$。故期望 $3\cdot2-4\cdot2-1=-3$；方差 $9\cdot(1/3)+16\cdot4=3+64=67$。
+
+**正态可加性：** $X,Y$ 独立且正态，则 $aX+bY$ 仍正态。
+
+!!! example "例题（活塞与气缸）"
+
+    活塞直径 $X\sim N(22.4,0.03^2)$，气缸直径 $Y\sim N(22.5,0.04^2)$，独立。求活塞能装入气缸的概率 $P\{X<Y\}=P\{X-Y<0\}$。
+
+    **解。** $X-Y\sim N(-0.1,0.03^2+0.04^2)$，标准化后查 $\Phi$。
 
 ---
 
 ## 4.7 矩、协方差及相关系数
 
-!!! definition "定义 4.5（矩）"
+- **$k$ 阶原点矩** $\mu_k=E(X^k)$；**$k$ 阶中心矩** $m_k=E[(X-E(X))^k]$。
+- **协方差** $\operatorname{Cov}(X,Y)=E[(X-EX)(Y-EY)]=E(XY)-E(X)E(Y)$。
+- **相关系数** $\rho_{XY}=\dfrac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}$。
 
-    - $k$ 阶原点矩：$E(X^k)$；
-    - $k$ 阶中心矩：$E[(X-E(X))^k]$；
-    - 混合矩：$E(X^k Y^l)$ 等。
+**性质：** $|\rho|\le1$；$|\rho|=1$ 当且仅当存在 $a,b$ 使 $P\{Y=aX+b\}=1$。$\rho>0$ 正相关，$\rho<0$ 负相关，$\rho=0$ **不相关**。
 
-!!! definition "定义 4.6（协方差与相关系数）"
+!!! warning "独立与不相关"
 
-    $$\operatorname{Cov}(X,Y)=E\bigl[(X-EX)(Y-EY)\bigr]=E(XY)-E(X)E(Y),$$
+    相互独立 $\Rightarrow$ 不相关；反之不然。独立指无任何关系，不相关仅指无线性关系。
 
-    $$\rho_{XY}=\dfrac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\quad\bigl(D(X)D(Y)>0\bigr).$$
+!!! example "例题"
 
-    $|\rho|\le 1$；$\rho=\pm 1$ 当且仅当存在线性关系 $P\{Y=aX+b\}=1$（$a\neq 0$）。
+    $(X,Y)$ 在单位圆 $x^2+y^2\le1$ 上均匀。可证 $X,Y$ 不相关但不正独立。
 
-### 协方差的运算
+!!! example "例题（p130）"
 
-$$\operatorname{Cov}(aX+bY,cU+dV)=ac\operatorname{Cov}(X,U)+ad\operatorname{Cov}(X,V)+bc\operatorname{Cov}(Y,U)+bd\operatorname{Cov}(Y,V).$$
+    $$f(x,y)=\begin{cases}12xy,&0<y<x^2,\ 0<x<1,\\0,&\text{其它.}\end{cases}$$
 
-$$D(X\pm Y)=D(X)+D(Y)\pm 2\operatorname{Cov}(X,Y).$$
+    求 $\operatorname{Cov}(X,Y)$，$\rho_{XY}$。
 
-<figure class="video" markdown>
-<video controls preload="metadata" width="100%" poster="assets/posters/C4_Correlation.jpg">
-<source src="assets/videos/C4_Correlation.mp4" type="video/mp4">
-</video>
-<figcaption>动画 4-2　相关系数从 $-1$ 到 $1$：散点从反斜线到正斜线；$\rho=0$ 仍可能非线性相关。</figcaption>
-</figure>
+    **解。** 计算得 $E(X)=4/5$，$E(Y)=2/5$，$E(XY)=4/15$，再求 $D(X),D(Y)$ 后得 $\rho_{XY}\approx0.5738$。
 
-!!! warning "易错点：不相关 ≠ 独立"
-
-    - 独立 $\Rightarrow$ $\operatorname{Cov}=0$（不相关）；
-    - 不相关 $\not\Rightarrow$ 独立（除非二维正态等特殊情形）。
-    - 经典反例：$X\sim U(-1,1)$，$Y=X^2$，则 $\operatorname{Cov}(X,Y)=0$ 但明显不独立。
-
-!!! example "例题 4.12"
-
-    计算 $\operatorname{Cov}(4X+3Y+1,-2X+4Y)$。
-
-    **解。** $=4(-2)D(X)+4\cdot 4\operatorname{Cov}(X,Y)+3(-2)\operatorname{Cov}(Y,X)+3\cdot 4 D(Y)$
-    $=-8D(X)+16\operatorname{Cov}(X,Y)-6\operatorname{Cov}(X,Y)+12D(Y)=-8D(X)+10\operatorname{Cov}(X,Y)+12D(Y)$。
-
-!!! example "例题 4.13"
-
-    $(X,Y)$ 在单位圆盘上均匀。由对称性 $E(X)=E(Y)=0$，$E(XY)=0$，故 $\rho=0$。但例 4.3 已说明不独立吗？——实际上对圆盘均匀分布，$X,Y$ **不独立**（支撑集不是矩形），却有 $\rho=0$。这是“不相关但不独立”的几何例子。
+对二维正态：独立 $\Leftrightarrow$ 不相关。
 
 ---
 
 ## 本章知识点归纳总结
 
-| 节 | 核心 |
+| 主题 | 要点 |
 |---|---|
-| §4.1 | 联合分布函数 / 律 / 密度 |
-| §4.2 | 边缘 = 联合对另一变量求和（积分） |
-| §4.3 | 条件 = 联合 / 边缘 |
-| §4.4 | 独立 ⇔ 联合 = 边缘乘积 |
-| §4.5 | 函数分布；独立和用卷积 |
-| §4.6 | 期望线性；指示变量法 |
-| §4.7 | $\operatorname{Cov}$、$\rho$；$|\rho|\le 1$；不相关 ≠ 独立 |
+| 联合 | 离散 $p_{ij}$；连续 $f(x,y)$；矩形概率 |
+| 边缘 / 条件 | 求和或积分；条件 = 联合 / 边缘 |
+| 独立 | 联合 = 边缘乘积 |
+| 数字特征 | $E(X\pm Y)$ 总成立；独立时 $E(XY)=E(X)E(Y)$，$D$ 可加 |
+| 相关 | $\|\rho\|\le1$；独立⇒不相关；正态时等价 |
 
 ---
 
 ## 练习题
 
-!!! example "练习 1"
+!!! example "练习 1（p92）"
 
-    联合律：$P\{X=0,Y=0\}=0.1$，$P\{X=0,Y=1\}=0.2$，$P\{X=1,Y=0\}=0.3$，$P\{X=1,Y=1\}=0.4$。求边缘，并判断独立。
-
-??? success "解答"
-
-    $P\{X=0\}=0.3$，$P\{X=1\}=0.7$；$P\{Y=0\}=0.4$，$P\{Y=1\}=0.6$。$P\{X=0\}P\{Y=0\}=0.12\neq 0.1$，不独立。
-
-!!! example "练习 2"
-
-    $X,Y$ 独立，$X\sim U(0,1)$，$Y\sim U(0,1)$。求 $P\{X+Y\le 1\}$。
+    重做 16 球不放回取两次的 $(X,Y)$ 分布律。
 
 ??? success "解答"
 
-    单位正方形下三角形面积 $1/2$。
+    见正文：$1/8,1/4,1/4,3/8$。
 
-!!! example "练习 3"
+!!! example "练习 2（单位圆）"
 
-    证明：$D(X+Y)+D(X-Y)=2D(X)+2D(Y)$。
+    求单位圆均匀分布下 $X$ 的边缘密度。
 
 ??? success "解答"
 
-    展开右边用协方差定义，交叉项抵消。
+    $f_X(x)=\dfrac{2}{\pi}\sqrt{1-x^2}$（$|x|\le1$）。
+
+!!! example "练习 3（有球盒子）"
+
+    $r$ 球 $N$ 盒，$E(X)=?$
+
+??? success "解答"
+
+    $N[1-(1-1/N)^r]$。
 
 !!! example "练习 4"
 
-    若 $Y=3X-4$，求 $\rho_{XY}$。
+    说明“不相关但不独立”的单位圆例子在说明什么。
 
 ??? success "解答"
 
-    完全线性正相关，$\rho=1$（因斜率 $>0$）。
-
-!!! example "练习 5"
-
-    $X,Y$ 独立同分布 $N(0,1)$。求 $E(X^2+Y^2)$、$D(X+Y)$。
-
-??? success "解答"
-
-    $E(X^2+Y^2)=2$。$D(X+Y)=2$。
-
-!!! example "练习 6"
-
-    设 $f(x,y)=e^{-(x+y)}$（$x>0,y>0$）。验证独立性并求 $P\{X+Y\le 1\}$。
-
-??? success "解答"
-
-    $f(x,y)=e^{-x}e^{-y}$，独立且各自 $\operatorname{Exp}(1)$。$P\{X+Y\le 1\}=\int_0^1 e^{-x}(1-e^{-(1-x)})\,\mathrm{d}x=1-2e^{-1}$（或用 Erlang：$F_Z(1)=1-e^{-1}(1+1)=1-2/e$）。
+    $\rho=0$ 只排除线性相关，仍可能有非线性依赖（落在圆盘上）。
 
 ---
 
-**下一章预告。** 第 5 章回答：样本均值为何稳定？为何大量独立变量的和看起来像正态？→ [第 5 章 大数定律与中心极限定理](ch5.md)
+**下一章预告。** 第 5 章：切比雪夫不等式、大数定律与中心极限定理。→ [第 5 章 大数定律与中心极限定理](ch5.md)
