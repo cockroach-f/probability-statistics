@@ -93,6 +93,20 @@ $$F_X(x)=F(x,+\infty),\qquad F_Y(y)=F(+\infty,y).$$
 
 离散：$P\{X=x_i\}=\sum_j p_{ij}$。连续：$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm{d}y$。
 
+!!! example "例题（p100）"
+
+    设 $(X,Y)$ 的分布函数为
+
+    $$F(x,y)=\begin{cases}1-e^{-x}-e^{-y}+e^{-x-y-\lambda xy},&x>0,\ y>0,\\0,&\text{其它,}\end{cases}\qquad \lambda>0.$$
+
+    求关于 $X$ 和 $Y$ 的边缘分布函数。
+
+    **解。** 令 $y\to+\infty$，此时 $e^{-y}\to0$，$e^{-x-y-\lambda xy}=e^{-x}\,e^{-y(1+\lambda x)}\to0$，故
+
+    $$F_X(x)=F(x,+\infty)=\begin{cases}1-e^{-x},&x>0,\\0,&x\le0.\end{cases}$$
+
+    同理 $F_Y(y)=1-e^{-y}$（$y>0$），$y\le0$ 时为 0。
+
 !!! example "例题（p102）"
 
     $$f(x,y)=\begin{cases}\dfrac{24}{5}y(2-x),&0\le x\le1,\ 0\le y\le x,\\0,&\text{其它.}\end{cases}$$
@@ -118,6 +132,23 @@ $$F_X(x)=F(x,+\infty),\qquad F_Y(y)=F(+\infty,y).$$
 !!! example "例题（p103）"
 
     若 $(X,Y)\sim N(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，则边缘 $X\sim N(\mu_1,\sigma_1^2)$，$Y\sim N(\mu_2,\sigma_2^2)$（与 $\rho$ 无关）。
+
+
+!!! example "例题（边缘为正态，联合非二维正态）"
+
+    设二维随机变量 $(X,Y)$ 的概率密度为
+
+    $$f(x,y)=\dfrac{1}{2\pi}e^{-\frac12(x^2+y^2)}\,(1+\sin x\sin y).$$
+
+    试求关于 $X$、$Y$ 的边缘概率密度函数。
+
+    **解。** 利用奇偶函数的积分性质：在 $y\in\mathbb{R}$ 上 $\sin y$ 为奇函数、$e^{-y^2/2}$ 为偶函数，故 $\int_{-\infty}^{+\infty}e^{-y^2/2}\sin y\,\mathrm{d}y=0$，于是
+
+    $$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm{d}y=\dfrac{1}{\sqrt{2\pi}}e^{-x^2/2},$$
+
+    同理 $f_Y(y)=\dfrac{1}{\sqrt{2\pi}}e^{-y^2/2}$。
+
+    **注：** 此例说明，边缘分布均为正态分布的二维随机变量，其联合分布不一定是二维正态分布。
 
 ---
 
@@ -179,6 +210,26 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     其它为 0。即在 $Y=y$ 条件下，$X$ 在 $\bigl(-\sqrt{1-y^2},\sqrt{1-y^2}\bigr)$ 上均匀。
 
+!!! example "例题"
+
+    设 $(X,Y)$ 具有概率密度
+
+    $$f(x,y)=\begin{cases}\dfrac{6}{(x+y+1)^4},&x>0,\ y>0,\\0,&\text{其它.}\end{cases}$$
+
+    试求：(1) $f_{X\mid Y}(x\mid y)$；(2) $P\{-1\le X\le1\mid Y=1\}$。
+
+    **解。** (1) 当 $y>0$ 时，
+
+    $$f_Y(y)=\int_0^{+\infty}\dfrac{6}{(x+y+1)^4}\,\mathrm{d}x=\dfrac{2}{(y+1)^3},$$
+
+    故当 $x>0$ 时
+
+    $$f_{X\mid Y}(x\mid y)=\dfrac{6/(x+y+1)^4}{2/(y+1)^3}=\dfrac{3(y+1)^3}{(x+y+1)^4}.$$
+
+    (2) 因 $X>0$，$\{-1\le X\le1\}$ 即 $\{0<X\le1\}$。在 $Y=1$ 条件下 $f_{X\mid Y}(x\mid 1)=\dfrac{3\cdot 2^3}{(x+2)^4}=\dfrac{24}{(x+2)^4}$，所以
+
+    $$P\{-1\le X\le1\mid Y=1\}=\int_0^{1}\dfrac{24}{(x+2)^4}\,\mathrm{d}x=1-\dfrac{8}{27}=\dfrac{19}{27}.$$
+
 !!! example "例题（由边缘与条件求联合，再求另一边缘）"
 
     设 $X$ 在 $(0,1)$ 上随机取值；当 $X=x$ 时，$Y$ 在 $(x,1)$ 上随机取值。求 $Y$ 的概率密度。
@@ -213,7 +264,15 @@ f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).$$
 
     (2) $P\{Y\le1/8\mid X=1/4\}=\int_0^{1/8}4\,\mathrm{d}y=1/2$。
 
-    (3) 先求 $P\{Y\le1/8,X<1/4\}/P\{X<1/4\}$，对联合密度在相应区域积分（注意 $y<x$ 的限制）。
+    (3) 由条件概率定义，
+
+    $$P\!\left\{Y\le\dfrac18\,\middle|\,X<\dfrac14\right\}=\dfrac{P\{Y\le1/8,\,X<1/4\}}{P\{X<1/4\}}.$$
+
+    分母 $P\{X<1/4\}=\int_0^{1/4}3x^2\,\mathrm{d}x=\dfrac{1}{64}$。分子中 $0\le y\le1/8$、$y<x<1/4$，
+
+    $$P\!\left\{Y\le\dfrac18,\,X<\dfrac14\right\}=\int_0^{1/8}\!\!\int_y^{1/4}3x\,\mathrm{d}x\,\mathrm{d}y=\dfrac{11}{1024}.$$
+
+    故所求概率为 $\dfrac{11/1024}{1/64}=\dfrac{11}{16}$。
 
 ---
 
@@ -433,15 +492,21 @@ $$f_Z(z)=\int_{-\infty}^{+\infty}f(x,z-x)\,\mathrm{d}x=\int_{-\infty}^{+\infty}f
 
     简单电路中两电阻 $R_1,R_2$ 串联且相互独立，密度均为
 
-    $$f(x)=\begin{cases}\dfrac{x}{50},&0\le x\le10,\\0,&\text{其它.}\end{cases}$$
+    $$f(x)=\begin{cases}\dfrac{10-x}{50},&0\le x\le10,\\0,&\text{其它.}\end{cases}$$
 
-    求总电阻 $Z=R_1+R_2$ 的概率密度。
+    求总电阻 $R=R_1+R_2$ 的概率密度。
 
-    **解（卷积）。** $Z$ 的取值范围为 $(0,20)$。对 $0<z\le10$，
+    **解（卷积）。** $R$ 的取值范围为 $(0,20)$，$f_R(r)=\int_{-\infty}^{+\infty}f(x)f(r-x)\,\mathrm{d}x$。被积函数非零要求 $0\le x\le10$ 且 $0\le r-x\le10$，即 $\max(0,r-10)\le x\le\min(r,10)$。
 
-    $$f_Z(z)=\int f(x)f(z-x)\,\mathrm{d}x$$（被积函数为 $\dfrac{10-x}{50}\cdot\dfrac{10-(z-x)}{50}$，积分限随 $z$ 落在 $(0,10]$ 或 $(10,20)$ 而分段）。
+    当 $0<r\le10$ 时，
 
-    对 $10<z<20$，积分限改为从 $z-10$ 到 $10$，同理分段写出 $f_Z(z)$。
+    $$f_R(r)=\int_0^{r}\dfrac{10-x}{50}\cdot\dfrac{10-(r-x)}{50}\,\mathrm{d}x=\dfrac{r\,(r^2-60r+600)}{15000}.$$
+
+    当 $10<r<20$ 时，
+
+    $$f_R(r)=\int_{r-10}^{10}\dfrac{10-x}{50}\cdot\dfrac{10-(r-x)}{50}\,\mathrm{d}x=\dfrac{(20-r)^3}{15000}.$$
+
+    其它为 0。
 
 !!! example "例题（p119，$N(0,1)$ 之和）"
 
