@@ -72,3 +72,22 @@
   color: var(--md-default-fg-color);
   text-align: center;
 }
+
+/* Side-by-side rows of small figures */
+.md-typeset .fig-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem 1rem;
+  align-items: start;
+  margin: 1.1em 0 1.3em;
+}
+.md-typeset .fig-row figure {
+  margin: 0;
+}
+/* Same image-box height in every cell, so the captions line up across the row */
+.md-typeset .fig-row figure img {
+  height: 12rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}

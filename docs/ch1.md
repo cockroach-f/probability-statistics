@@ -78,20 +78,35 @@
 | 对立（逆） | $\overline{A}=\Omega-A$ | $A$ 不发生 |
 | 互不相容 | $AB=\varnothing$ | $A,B$ 不能同时发生 |
 
+<div class="fig-row" markdown="1">
 <figure>
 <img alt="包含关系 A 在 B 内" src="assets/figures/ch1_venn_subset.png" />
 <figcaption>图 1-1　包含关系 $A\subset B$：小圆 $A$ 整个落在大圆 $B$ 内。$A$ 发生时，$B$ 必发生。</figcaption>
 </figure>
+<figure>
+<img alt="和事件 A 并 B" src="assets/figures/ch1_venn_union.png" />
+<figcaption>图 1-2　和事件 $A\cup B$：黄色部分是 $A$、$B$ 中至少一个发生的区域。</figcaption>
+</figure>
+<figure>
+<img alt="积事件 A 交 B" src="assets/figures/ch1_venn_intersection.png" />
+<figcaption>图 1-3　积事件 $AB$：黄色部分是两个圆的重叠部分，即 $A$ 与 $B$ 同时发生。</figcaption>
+</figure>
+</div>
 
+<div class="fig-row" markdown="1">
+<figure>
+<img alt="差事件 A 减 B" src="assets/figures/ch1_venn_difference.png" />
+<figcaption>图 1-4　差事件 $A-B$：黄色部分是左圆去掉与右圆重叠的部分，即 $A$ 发生而 $B$ 不发生。</figcaption>
+</figure>
 <figure>
 <img alt="对立事件" src="assets/figures/ch1_venn_complement.png" />
-<figcaption>图 1-2　对立事件：矩形 $S$ 是样本空间，圆内是事件 $A$，圆外的黄色区域是对立事件 $\overline{A}$。</figcaption>
+<figcaption>图 1-5　对立事件：矩形 $S$ 是样本空间，圆内是事件 $A$，圆外的黄色区域是对立事件 $\overline{A}$。</figcaption>
 </figure>
-
 <figure>
 <img alt="互不相容的两个事件" src="assets/figures/ch1_venn_mutex.png" />
-<figcaption>图 1-3　互不相容：$A$、$B$ 两个圆不相交，$AB=\varnothing$，二者不能同时发生。</figcaption>
+<figcaption>图 1-6　互不相容：$A$、$B$ 两个圆不相交，$AB=\varnothing$，二者不能同时发生。</figcaption>
 </figure>
+</div>
 
 !!! warning "易错点：互不相容 ≠ 对立"
 
@@ -223,7 +238,7 @@ $$P(A)=\dfrac{A\text{ 的度量}}{\Omega\text{ 的度量}},$$
 
 <figure>
 <img alt="均匀陀螺圆周刻度" src="assets/figures/ch1_gyro.png" />
-<figcaption>图 1-4　均匀陀螺的圆周刻度，标出了 $0$、$1/2$、$1$、$2$。停下时接触点落在 $[1/2,2]$ 的概率，等于这段弧长与整圆周长之比。</figcaption>
+<figcaption>图 1-7　均匀陀螺的圆周刻度，标出了 $0$、$1/2$、$1$、$2$。停下时接触点落在 $[1/2,2]$ 的概率，等于这段弧长与整圆周长之比。</figcaption>
 </figure>
 
 !!! example "例题（约会问题）"
@@ -236,7 +251,7 @@ $$P(A)=\dfrac{A\text{ 的度量}}{\Omega\text{ 的度量}},$$
 
 <figure>
 <img alt="约会问题的几何概率区域" src="assets/figures/ch1_meeting.png" />
-<figcaption>图 1-5　约会问题：正方形 $G=[0,T]^2$ 是两人到达时刻构成的样本空间；夹在直线 $y=x\pm T/4$ 之间的黄色带形 $g$ 是能够会面的区域 $|x-y|\le T/4$。</figcaption>
+<figcaption>图 1-8　约会问题：正方形 $G=[0,T]^2$ 是两人到达时刻构成的样本空间；夹在直线 $y=x\pm T/4$ 之间的黄色带形 $g$ 是能够会面的区域 $|x-y|\le T/4$。</figcaption>
 </figure>
 
 ### 频率方法
@@ -517,7 +532,7 @@ $$P(A_1A_2\cdots A_n)=P(A_1)P(A_2\mid A_1)\cdots P(A_n\mid A_1\cdots A_{n-1}).$$
 
     <figure>
     <img alt="甲、乙两个系统的结构" src="assets/figures/ch1_systems.png" />
-    <figcaption>图 1-6　甲系统：元件 1 与 2 串联、3 与 4 串联，两条支路再并联。乙系统：1 与 3 并联、2 与 4 并联，两组再串联。</figcaption>
+    <figcaption>图 1-9　甲系统：元件 1 与 2 串联、3 与 4 串联，两条支路再并联。乙系统：1 与 3 并联、2 与 4 并联，两组再串联。</figcaption>
     </figure>
 
     **解。** 设 $A_i$ 表示第 $i$ 个元件正常工作，$A,B$ 分别表示系统甲、乙正常工作。则 $A=A_1A_2\cup A_3A_4$，$B=(A_1\cup A_3)(A_2\cup A_4)$。由独立性，

@@ -175,6 +175,11 @@ $$E(X)=100\times\dfrac{3}{4}+0\times\dfrac{1}{4}=75.$$
 
     某零件真实长度为 $a$，甲、乙两仪器各测 10 次：均值都是 $a$，但乙的测点更集中——应比较分散程度。甲、乙两门炮向同一目标射击：弹着点更集中者更优。又：$X$ 取 $-1,0,1$ 各 $1/3$，$Y$ 取 $-10,0,10$ 各 $1/3$，期望相同但 $Y$ 分散得多。
 
+<figure>
+<img alt="甲乙两门炮的弹着点散布" src="assets/figures/ch3_variance_scatter.png" />
+<figcaption>图 3-1　甲、乙两门炮的弹着点。甲炮的弹着点分散，乙炮的弹着点集中在中心附近。两者的平均位置都在中心，区别在于分散程度，这正是方差所度量的。</figcaption>
+</figure>
+
 !!! definition "定义"
 
     若 $E[(X-E(X))^2]$ 存在，称其为 $X$ 的**方差**，记 $D(X)$ 或 $\operatorname{Var}(X)$：
@@ -229,6 +234,11 @@ $$D(X)=E(X^2)-[E(X)]^2.$$
     $$P\{X\le x_p\}=\int_{-\infty}^{x_p}f(x)\,\mathrm{d}x=p,$$
 
     则称 $x_p$ 为 $X$ 的 **$p$ 分位数**（$p$ 分位点）。
+
+<figure>
+<img alt="p 分位数" src="assets/figures/ch3_quantile.png" />
+<figcaption>图 3-2　$p$ 分位数 $x_p$：密度曲线 $y=f(x)$ 下、$x_p$ 左侧的阴影面积等于 $p$，即 $P\{X\le x_p\}=p$。</figcaption>
+</figure>
 
 !!! example "例题（p84）"
 

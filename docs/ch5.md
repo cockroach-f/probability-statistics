@@ -129,7 +129,7 @@ $$\lim_{n\to\infty}P\{|X_n-a|\ge\varepsilon\}=0,$$
 
 | 结论 | 内容 |
 |---|---|
-| 切比雪夫 | $P\{|X-\mu|\ge\varepsilon\}\le\sigma^2/\varepsilon^2$ |
+| 切比雪夫 | $P\{\lvert X-\mu\rvert\ge\varepsilon\}\le\sigma^2/\varepsilon^2$ |
 | 大数定律 | 平均 / 频率依概率稳定于期望 / 概率 |
 | CLT | 标准化的和（或样本均值）渐近 $N(0,1)$ |
 | 棣莫弗 | 二项可用正态近似 |
